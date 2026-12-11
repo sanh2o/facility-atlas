@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "custom_process",
+  "name": "Custom process (build any operation)",
+  "description": "Start from a clean 3-step template and shape any physical operation: rename it, set the output unit and space profile, add work-streams, or drop in steps from the 58-task RobotAtlas library.",
+  "category": "Custom / Any Process",
+  "environment_type": "Configurable Space",
+  "space_profile": "commercial",
+  "source": "User-defined template (all starter numbers are placeholders marked Unknown)",
+  "limits": [
+    "Starter numbers are placeholders marked Unknown — replace them in Uncertainty or import steps from RobotAtlas.",
+    "Stations are pooled inside the building footprint; physical travel, conveyor blocking, and site-specific legal permits are not modelled.",
+    "Costs are annualised USD without ramp-up, seasonality, or tax/subsidy effects."
+  ],
+  "unit": "unit",
+  "tags": [],
+  "lot_qty": 10,
+  "pallet_qty": 100,
+  "defaults": {
+    "facility": {
+      "length_m": 20,
+      "width_m": 12,
+      "height_m": 4,
+      "shifts": 1,
+      "hours_per_shift": 8,
+      "days_per_year": 300,
+      "arrival_window_h": 6,
+      "buffer_days": 0.5,
+      "region": "us"
+    },
+    "demand": {
+      "work_item": 400
+    }
+  },
+  "products": [
+    {
+      "id": "work_item",
+      "name": "Primary work item",
+      "value_per_unit": [10, 20, 40],
+      "ev": "unknown",
+      "storage": {
+        "temp_c": [10, 30],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Placeholder ambient band. Adjust or set storage buffer to 0 if not applicable."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intake",
+      "name": "Intake and prep",
+      "phase": "Intake",
+      "products": "*",
+      "changeover_min": 5,
+      "options": {
+        "human": {"rate": [60, 100, 150], "capex": [1500, 3000, 6000], "operators": 1, "kw": 0.3, "footprint_m2": 5, "damage_pct": [0.1, 0.4, 1.0], "consumable": 0, "trl": [9, 9, 9], "ev": "unknown"},
+        "hybrid": {"rate": [100, 160, 240], "capex": [12000, 25000, 45000], "operators": 0.7, "kw": 1.2, "footprint_m2": 6, "damage_pct": [0.1, 0.3, 0.8], "consumable": 0, "trl": [7, 8, 9], "ev": "unknown"},
+        "robot": {"rate": [120, 200, 320], "capex": [60000, 110000, 180000], "operators": 0.15, "kw": 3.0, "footprint_m2": 8, "damage_pct": [0.2, 0.5, 1.4], "consumable": 0, "trl": [5, 7, 8], "ev": "unknown", "note": "Placeholder step. Edit rates/readiness or import a RobotAtlas task."}
+      }
+    },
+    {
+      "id": "core_work",
+      "name": "Core operation",
+      "phase": "Process",
+      "products": "*",
+      "changeover_min": 10,
+      "options": {
+        "human": {"rate": [25, 45, 70], "capex": [2000, 5000, 10000], "operators": 1, "kw": 0.5, "footprint_m2": 6, "damage_pct": [0.2, 0.6, 1.5], "consumable": 0.02, "trl": [9, 9, 9], "ev": "unknown"},
+        "hybrid": {"rate": [45, 80, 125], "capex": [20000, 40000, 75000], "operators": 0.75, "kw": 2.0, "footprint_m2": 8, "damage_pct": [0.15, 0.5, 1.2], "consumable": 0.02, "trl": [6, 7, 8], "ev": "unknown"},
+        "robot": {"rate": [60, 110, 180], "capex": [90000, 160000, 260000], "operators": 0.2, "kw": 4.0, "footprint_m2": 10, "damage_pct": [0.3, 0.8, 2.0], "consumable": 0.02, "trl": [4, 6, 8], "ev": "unknown", "note": "Placeholder step. Replace with real measurements or a RobotAtlas task."}
+      }
+    },
+    {
+      "id": "finish_handoff",
+      "name": "Inspect and handoff",
+      "phase": "Finish",
+      "products": "*",
+      "changeover_min": 5,
+      "options": {
+        "human": {"rate": [70, 110, 160], "capex": [1500, 3000, 6000], "operators": 1, "kw": 0.2, "footprint_m2": 5, "damage_pct": [0.05, 0.2, 0.6], "consumable": 0.01, "trl": [9, 9, 9], "ev": "unknown"},
+        "hybrid": {"rate": [120, 180, 260], "capex": [15000, 30000, 55000], "operators": 0.5, "kw": 1.0, "footprint_m2": 6, "damage_pct": [0.05, 0.15, 0.5], "consumable": 0.01, "trl": [8, 9, 9], "ev": "unknown"},
+        "robot": {"rate": [160, 260, 400], "capex": [55000, 95000, 160000], "operators": 0.15, "kw": 2.5, "footprint_m2": 8, "damage_pct": [0.05, 0.2, 0.7], "consumable": 0.01, "trl": [7, 8, 9], "ev": "unknown", "note": "Placeholder step. Replace with real measurements or a RobotAtlas task."}
+      }
+    }
+  ]
+}

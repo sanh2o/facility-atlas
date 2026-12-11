@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "parcel_crossdock",
+  "name": "Parcel cross-dock",
+  "description": "Smaller second pack showing the engine is not produce-specific. Receive, sort and dispatch mixed parcels.",
+  "unit": "parcel",
+  "tags": [],
+  "lot_qty": 100,
+  "pallet_qty": 60,
+  "defaults": {
+    "facility": {"length_m": 80, "width_m": 50, "height_m": 10, "shifts": 2, "hours_per_shift": 8, "days_per_year": 310, "arrival_window_h": 8, "buffer_days": 0.5, "region": "us"},
+    "demand": {"poly": 12000, "box": 15000, "irregular": 1500}
+  },
+  "products": [
+    {"id": "poly", "name": "Poly bag", "value_per_unit": [15, 30, 70], "ev": "estimate", "storage": {"temp_c": [5, 40], "ethylene_producer": false, "ethylene_sensitive": false, "status": "varies", "note": "Ambient assumption."}},
+    {"id": "box", "name": "Carton", "value_per_unit": [20, 45, 110], "ev": "estimate", "storage": {"temp_c": [5, 40], "ethylene_producer": false, "ethylene_sensitive": false, "status": "varies", "note": "Ambient assumption."}},
+    {"id": "irregular", "name": "Irregular item", "value_per_unit": [30, 80, 220], "ev": "estimate", "storage": {"temp_c": [5, 40], "ethylene_producer": false, "ethylene_sensitive": false, "status": "varies", "note": "Ambient assumption."}}
+  ],
+  "steps": [
+    {"id": "unload", "name": "Unload trailer", "phase": "Inbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [350, 550, 800], "capex": [3000, 8000, 15000], "operators": 2, "kw": 0.5, "footprint_m2": 16, "damage_pct": [0.01, 0.03, 0.08], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [600, 900, 1300], "capex": [40000, 75000, 120000], "operators": 1, "kw": 2, "footprint_m2": 20, "damage_pct": [0.01, 0.03, 0.07], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [500, 900, 1400], "capex": [250000, 400000, 650000], "operators": 0.2, "kw": 8, "footprint_m2": 24, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0, "trl": [7, 8, 9]}
+    }, "overrides": {"irregular": {"robot": {"rate": [100, 250, 500], "trl": [4, 5, 7], "note": "Irregular freight is a common exception path."}}}},
+    {"id": "induct", "name": "Singulate and induct", "phase": "Process", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [500, 800, 1100], "capex": [3000, 6000, 12000], "operators": 1, "kw": 0.2, "footprint_m2": 5, "damage_pct": [0.01, 0.02, 0.05], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [900, 1400, 1900], "capex": [30000, 60000, 100000], "operators": 1, "kw": 1, "footprint_m2": 8, "damage_pct": [0.01, 0.02, 0.05], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [900, 1500, 2200], "capex": [150000, 260000, 420000], "operators": 0.15, "kw": 3, "footprint_m2": 12, "damage_pct": [0.01, 0.04, 0.12], "consumable": 0, "trl": [8, 8, 9]}
+    }, "overrides": {"irregular": {"robot": {"rate": [150, 350, 700], "trl": [4, 6, 7]}}}},
+    {"id": "sort", "name": "Sort to destination", "phase": "Process", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [300, 500, 750], "capex": [2000, 5000, 10000], "operators": 1, "kw": 0.1, "footprint_m2": 8, "damage_pct": [0.02, 0.05, 0.12], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [1500, 2500, 3500], "capex": [120000, 220000, 380000], "operators": 1, "kw": 6, "footprint_m2": 60, "damage_pct": [0.01, 0.03, 0.08], "consumable": 0, "trl": [9, 9, 9]},
+      "robot": {"rate": [3000, 5000, 8000], "capex": [450000, 800000, 1400000], "operators": 0.3, "kw": 20, "footprint_m2": 140, "damage_pct": [0.01, 0.03, 0.08], "consumable": 0, "trl": [9, 9, 9]}
+    }, "overrides": {"irregular": {"robot": {"rate": [150, 350, 700], "trl": [5, 6, 8]}, "hybrid": {"rate": [250, 450, 700]}}}},
+    {"id": "consolidate", "name": "Bag and consolidate", "phase": "Outbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [350, 600, 900], "capex": [2000, 5000, 10000], "operators": 1, "kw": 0.1, "footprint_m2": 8, "damage_pct": [0.01, 0.03, 0.08], "consumable": 0.01, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [600, 1000, 1500], "capex": [30000, 55000, 95000], "operators": 1, "kw": 1, "footprint_m2": 10, "damage_pct": [0.01, 0.03, 0.07], "consumable": 0.01, "trl": [8, 9, 9]},
+      "robot": {"rate": [700, 1200, 1800], "capex": [160000, 270000, 440000], "operators": 0.15, "kw": 4, "footprint_m2": 16, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0.01, "trl": [6, 7, 8]}
+    }},
+    {"id": "load_out", "name": "Load outbound trailer", "phase": "Outbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [350, 550, 800], "capex": [3000, 8000, 15000], "operators": 2, "kw": 0.5, "footprint_m2": 16, "damage_pct": [0.01, 0.03, 0.08], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [550, 850, 1200], "capex": [40000, 75000, 120000], "operators": 1, "kw": 2, "footprint_m2": 20, "damage_pct": [0.01, 0.03, 0.07], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [350, 700, 1100], "capex": [280000, 450000, 700000], "operators": 0.25, "kw": 8, "footprint_m2": 24, "damage_pct": [0.03, 0.08, 0.2], "consumable": 0, "trl": [5, 6, 8], "note": "Dense trailer loading remains harder than unloading."}
+    }}
+  ]
+}

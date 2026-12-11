@@ -1,0 +1,5922 @@
+{
+  "schema_version": 1,
+  "source": "RobotAtlas (read-only export of 58 workflow tasks as drop-in step templates; all values are estimates)",
+  "tasks": [
+    {
+      "id": "ra_bartender_draft_beer_standardized_spir",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Draft Beer & Standardized Spirit/Mixer Pouring",
+      "phase": "Pour",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 80.4,
+        "econ": 97.8,
+        "risk": 98.0,
+        "rai": 88.1,
+        "liability": "Rework / Waste",
+        "best_approach": "Makr Shakr dual-arm cell, RFID self-pour beer walls, or automated cocktail dispensers (Barsys/Backbar)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            195.0,
+            271.0,
+            366.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            288.0,
+            411.0,
+            568.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            287.0,
+            463.0,
+            685.0
+          ],
+          "capex": [
+            63200.0,
+            97300.0,
+            155600.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.37,
+            0.68,
+            1.5
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 1: tech 80/100, risk 98/100, RAI 88/100, Rework / Waste). Makr Shakr dual-arm cell, RFID self-pour beer walls, or automated cocktail dispensers (Barsys/Backbar)."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_craft_cocktail_shaking_muddl",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Craft Cocktail Shaking, Muddling & Double-Straining",
+      "phase": "Mix",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 51.1,
+        "econ": 73.5,
+        "risk": 68.4,
+        "rai": 59.9,
+        "liability": "Property / Churn",
+        "best_approach": "Makr Shakr (with custom mechanical shaker clamps) or human craft bartender."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            260.0,
+            361.0,
+            488.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            324.0,
+            463.0,
+            638.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            198.0,
+            319.0,
+            472.0
+          ],
+          "capex": [
+            73000.0,
+            112200.0,
+            179600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 2: tech 51/100, risk 68/100, RAI 60/100, Property / Churn). Makr Shakr (with custom mechanical shaker clamps) or human craft bartender."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_fresh_citrus_garnish_peeling",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Fresh Citrus Garnish Peeling & Fragile Stemware Handling",
+      "phase": "Garnish",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 40.4,
+        "econ": 60.2,
+        "risk": 68.3,
+        "rai": 44.0,
+        "liability": "Property / Churn",
+        "best_approach": "Pre-dehydrated garnishes + sturdy polycarbonate/thick-walled tumblers in automated bars."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            390.0,
+            542.0,
+            731.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            453.0,
+            647.0,
+            892.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.42,
+            0.85,
+            1.7
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            220.0,
+            355.0,
+            526.0
+          ],
+          "capex": [
+            69700.0,
+            107200.0,
+            171600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            1.43,
+            2.6,
+            5.72
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 3: tech 40/100, risk 68/100, RAI 44/100, Property / Churn). Pre-dehydrated garnishes + sturdy polycarbonate/thick-walled tumblers in automated bars."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_id_verification_intoxication",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "ID Verification, Intoxication Assessment & Legal Cut-Off",
+      "phase": "Compliance",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 48.9,
+        "econ": 94.1,
+        "risk": 3.0,
+        "rai": 32.4,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Mandatory licensed human host/bouncer paired with RFID/ID scanner."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            390.0,
+            542.0,
+            731.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            479.0,
+            684.0,
+            944.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            263.0,
+            424.0,
+            628.0
+          ],
+          "capex": [
+            60000.0,
+            92300.0,
+            147600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.01,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 4: tech 49/100, risk 3/100, RAI 32/100, Catastrophic Harm). Mandatory licensed human host/bouncer paired with RFID/ID scanner."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_barback_keg_swapping_ice_hau",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Barback Keg Swapping, Ice Hauling & Rapid Sink Washing",
+      "phase": "Support",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 53.9,
+        "econ": 49.5,
+        "risk": 61.5,
+        "rai": 43.5,
+        "liability": "Health / Safety",
+        "best_approach": "Human barback + under-bar commercial glasswasher."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            292.0,
+            406.0,
+            548.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            371.0,
+            530.0,
+            731.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            244.0,
+            393.0,
+            581.0
+          ],
+          "capex": [
+            73000.0,
+            112200.0,
+            179600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 5: tech 54/100, risk 62/100, RAI 44/100, Health / Safety). Human barback + under-bar commercial glasswasher."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_dim_lit_sticky_spill_broken_",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Dim-Lit Sticky Spill & Broken Glass Recovery",
+      "phase": "Support",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 52.1,
+        "econ": 55.2,
+        "risk": 22.4,
+        "rai": 34.7,
+        "liability": "Health / Safety",
+        "best_approach": "Human barback."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            585.0,
+            812.0,
+            1100.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            733.0,
+            1000.0,
+            1400.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.04,
+            0.09,
+            0.17
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            460.0,
+            742.0,
+            1100.0
+          ],
+          "capex": [
+            69700.0,
+            107200.0,
+            171600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.08,
+            0.14,
+            0.32
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 6: tech 52/100, risk 22/100, RAI 35/100, Health / Safety). Human barback."
+        }
+      }
+    },
+    {
+      "id": "ra_bartender_crowd_eye_contact_storytelli",
+      "workflow_id": "bartender",
+      "workflow_name": "Bartender & Nightlife Bar",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Crowd Eye-Contact, Storytelling & De-Escalation",
+      "phase": "Hospitality",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 56.7,
+        "econ": 98.0,
+        "risk": 78.5,
+        "rai": 55.0,
+        "liability": "Property / Churn",
+        "best_approach": "Human bartender (core differentiator of hospitality)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            468.0,
+            650.0,
+            878.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            603.0,
+            862.0,
+            1200.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            424.0,
+            683.0,
+            1000.0
+          ],
+          "capex": [
+            56700.0,
+            87300.0,
+            139700.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            1.2,
+            2.17,
+            4.79
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 7: tech 57/100, risk 78/100, RAI 55/100, Property / Churn). Human bartender (core differentiator of hospitality)."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_order_intake_customization_p",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Order Intake, Customization & POS Queueing",
+      "phase": "Order",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 56.3,
+        "econ": 98.0,
+        "risk": 82.0,
+        "rai": 73.4,
+        "liability": "Rework / Waste",
+        "best_approach": "Mobile app + touchscreen kiosk ordering."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            283.0,
+            393.0,
+            530.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            364.0,
+            520.0,
+            717.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            253.0,
+            408.0,
+            604.0
+          ],
+          "capex": [
+            39400.0,
+            60600.0,
+            97000.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 1: tech 56/100, risk 82/100, RAI 73/100, Rework / Waste). Mobile app + touchscreen kiosk ordering."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_grinding_dosing_tamping_espr",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Grinding, Dosing, Tamping & Espresso Extraction",
+      "phase": "Brew",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 70.5,
+        "econ": 96.7,
+        "risk": 85.0,
+        "rai": 80.8,
+        "liability": "Rework / Waste",
+        "best_approach": "Super-automatic commercial espresso systems (Eversys / Mastrena) or Artly cobot arm."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            180.0,
+            250.0,
+            338.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            252.0,
+            360.0,
+            496.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            227.0,
+            366.0,
+            541.0
+          ],
+          "capex": [
+            43500.0,
+            66900.0,
+            107100.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 2: tech 70/100, risk 85/100, RAI 81/100, Rework / Waste). Super-automatic commercial espresso systems (Eversys / Mastrena) or Artly cobot arm."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_milk_steaming_microfoam_latt",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Milk Steaming, Microfoam & Latte Art Pouring",
+      "phase": "Brew",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 68.7,
+        "econ": 95.9,
+        "risk": 88.0,
+        "rai": 79.0,
+        "liability": "Rework / Waste",
+        "best_approach": "Artly Robotic Barista / Ubermilk + Eversys automated foaming."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            220.0,
+            306.0,
+            412.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            305.0,
+            435.0,
+            600.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            267.0,
+            431.0,
+            638.0
+          ],
+          "capex": [
+            47600.0,
+            73200.0,
+            117100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 3: tech 69/100, risk 88/100, RAI 79/100, Rework / Waste). Artly Robotic Barista / Ubermilk + Eversys automated foaming."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_iced_blended_drink_assembly_",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Iced/Blended Drink Assembly, Syrups & Cup Lidding",
+      "phase": "Assemble",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 72.9,
+        "econ": 92.9,
+        "risk": 59.5,
+        "rai": 71.8,
+        "liability": "Health / Safety",
+        "best_approach": "Botrista DrinkBot + automated cup-sealing film machines (as in boba shops)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            248.0,
+            344.0,
+            464.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            351.0,
+            501.0,
+            692.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            324.0,
+            523.0,
+            775.0
+          ],
+          "capex": [
+            45500.0,
+            70100.0,
+            112100.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.37
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 4: tech 73/100, risk 60/100, RAI 72/100, Health / Safety). Botrista DrinkBot + automated cup-sealing film machines (as in boba shops)."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_pastry_retrieval_oven_warmin",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Pastry Retrieval, Oven Warming & Paper Bagging",
+      "phase": "Assemble",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 43.1,
+        "econ": 65.3,
+        "risk": 79.1,
+        "rai": 50.6,
+        "liability": "Rework / Waste",
+        "best_approach": "Human barista or pre-packaged grab-and-go vending boxes."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            396.0,
+            550.0,
+            742.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.6,
+            1.2,
+            2.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            468.0,
+            669.0,
+            923.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.51,
+            1.02,
+            2.04
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            238.0,
+            383.0,
+            567.0
+          ],
+          "capex": [
+            49600.0,
+            76300.0,
+            122100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            1.72,
+            3.12,
+            6.86
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 5: tech 43/100, risk 79/100, RAI 51/100, Rework / Waste). Human barista or pre-packaged grab-and-go vending boxes."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_milk_bean_hopper_restocking_",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Milk/Bean Hopper Restocking, Purge & Deep Descaling",
+      "phase": "Support",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 48.4,
+        "econ": 14.8,
+        "risk": 36.3,
+        "rai": 28.8,
+        "liability": "Health / Safety",
+        "best_approach": "Automated CIP rinse cycles + 1×/day roving human service tech covering 5–8 kiosks."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            330.0,
+            458.0,
+            619.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            404.0,
+            577.0,
+            796.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            221.0,
+            356.0,
+            526.0
+          ],
+          "capex": [
+            49600.0,
+            76300.0,
+            122100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 6: tech 48/100, risk 36/100, RAI 29/100, Health / Safety). Automated CIP rinse cycles + 1×/day roving human service tech covering 5–8 kiosks."
+        }
+      }
+    },
+    {
+      "id": "ra_coffeeshop_morning_rush_pacing_fault_re",
+      "workflow_id": "coffeeshop",
+      "workflow_name": "Specialty Coffee Shop (Barista)",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Front-of-House",
+      "name": "Morning Rush Pacing, Fault Recovery & Cafe Hospitality",
+      "phase": "Service",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 48.1,
+        "econ": 81.6,
+        "risk": 74.8,
+        "rai": 51.7,
+        "liability": "Property / Churn",
+        "best_approach": "Remote monitoring + on-site staff or hybrid human-host + automated espresso bar."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            495.0,
+            688.0,
+            928.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            605.0,
+            864.0,
+            1200.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            329.0,
+            530.0,
+            785.0
+          ],
+          "capex": [
+            45500.0,
+            70100.0,
+            112100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 7: tech 48/100, risk 75/100, RAI 52/100, Property / Churn). Remote monitoring + on-site staff or hybrid human-host + automated espresso bar."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_medication_dispensing_intake",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Medication Dispensing & Intake Verification",
+      "phase": "Clinical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 55.4,
+        "econ": 98.0,
+        "risk": 3.0,
+        "rai": 43.0,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Locked smart pill dispensers (Hero, Pria) + remote nurse alert escalation."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            55.3,
+            78.9,
+            109.0
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            37.6,
+            60.7,
+            89.9
+          ],
+          "capex": [
+            21000.0,
+            32300.0,
+            51600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.04,
+            0.07,
+            0.16
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 1: tech 55/100, risk 3/100, RAI 43/100, Catastrophic Harm). Locked smart pill dispensers (Hero, Pria) + remote nurse alert escalation."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_vital_monitoring_fall_detect",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Vital Monitoring, Fall Detection & Night Check-Ins",
+      "phase": "Clinical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 44.3,
+        "econ": 98.0,
+        "risk": 14.2,
+        "rai": 47.0,
+        "liability": "Health / Safety",
+        "best_approach": "Ambient mmWave fall-detection radar (Vayyar/SafelyYou) + autonomous hallway patrol bots."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            30.9,
+            42.9,
+            57.9
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            36.8,
+            52.5,
+            72.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.04,
+            0.09,
+            0.17
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            19.0,
+            30.6,
+            45.3
+          ],
+          "capex": [
+            20200.0,
+            31100.0,
+            49800.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.14,
+            0.26,
+            0.57
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 2: tech 44/100, risk 14/100, RAI 47/100, Health / Safety). Ambient mmWave fall-detection radar (Vayyar/SafelyYou) + autonomous hallway patrol bots."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_bed_to_wheelchair_toilet_phy",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Bed-to-Wheelchair / Toilet Physical Transfer",
+      "phase": "Physical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 28.3,
+        "econ": 44.9,
+        "risk": 3.0,
+        "rai": 23.6,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Ceiling Hoyer sling hoists + Panasonic Resyone robotic transformer bed (ISO 13482 certified)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            27.0,
+            37.5,
+            50.6
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            30.2,
+            43.1,
+            59.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            11.0,
+            17.8,
+            26.3
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 3: tech 28/100, risk 3/100, RAI 24/100, Catastrophic Harm). Ceiling Hoyer sling hoists + Panasonic Resyone robotic transformer bed (ISO 13482 certified)."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_bathing_toileting_skin_safe_",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Bathing, Toileting & Skin-Safe Hygiene",
+      "phase": "Physical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 30.6,
+        "econ": 34.4,
+        "risk": 3.0,
+        "rai": 17.5,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Human caregiver + smart bidet toilets + walk-in thermostatic safety tubs."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            27.0,
+            37.5,
+            50.6
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            30.2,
+            43.1,
+            59.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            11.8,
+            19.1,
+            28.2
+          ],
+          "capex": [
+            23200.0,
+            35700.0,
+            57200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 4: tech 31/100, risk 3/100, RAI 18/100, Catastrophic Harm). Human caregiver + smart bidet toilets + walk-in thermostatic safety tubs."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_dressing_compression_socks_f",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Dressing, Compression Socks & Footwear Assistance",
+      "phase": "Physical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 25.9,
+        "econ": 25.9,
+        "risk": 3.0,
+        "rai": 15.1,
+        "liability": "Health / Safety",
+        "best_approach": "Human caregiver + adaptive magnetic/open-back elder apparel."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            36.0,
+            50.0,
+            67.5
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            40.2,
+            57.5,
+            79.3
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            13.6,
+            21.9,
+            32.4
+          ],
+          "capex": [
+            22100.0,
+            34000.0,
+            54400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 5: tech 26/100, risk 3/100, RAI 15/100, Health / Safety). Human caregiver + adaptive magnetic/open-back elder apparel."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_meal_delivery_hydration_prom",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Meal Delivery, Hydration Prompting & Assisted Feeding",
+      "phase": "Daily Living",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 35.7,
+        "econ": 37.7,
+        "risk": 3.0,
+        "rai": 23.9,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Hallway delivery AMRs (Servi/Moxi) + user-triggered assistive feeders (Obi / Hello Robot Stretch)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            36.0,
+            50.0,
+            67.5
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            40.4,
+            57.8,
+            79.7
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            18.2,
+            29.3,
+            43.3
+          ],
+          "capex": [
+            21300.0,
+            32800.0,
+            52500.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 6: tech 36/100, risk 3/100, RAI 24/100, Catastrophic Harm). Hallway delivery AMRs (Servi/Moxi) + user-triggered assistive feeders (Obi / Hello Robot Stretch)."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_household_fetch_door_opening",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Household Fetch, Door Opening & Light Errands",
+      "phase": "Daily Living",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 52.7,
+        "econ": 93.6,
+        "risk": 91.2,
+        "rai": 68.8,
+        "liability": "Trivial",
+        "best_approach": "Hello Robot Stretch 3 (hybrid autonomous + remote/user control)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            1.25,
+            2.5,
+            5.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            54.3,
+            77.6,
+            107.0
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            1.06,
+            2.12,
+            4.25
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            34.6,
+            55.9,
+            82.7
+          ],
+          "capex": [
+            20600.0,
+            31700.0,
+            50700.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            1.99,
+            3.62,
+            7.98
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 7: tech 53/100, risk 91/100, RAI 69/100, Trivial). Hello Robot Stretch 3 (hybrid autonomous + remote/user control)."
+        }
+      }
+    },
+    {
+      "id": "ra_elder_care_emotional_comfort_cognitive_",
+      "workflow_id": "elder_care",
+      "workflow_name": "Elder Care & Assisted Living",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Emotional Comfort, Cognitive Cueing & Medical Triage",
+      "phase": "Clinical",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 41.9,
+        "econ": 97.6,
+        "risk": 21.4,
+        "rai": 47.1,
+        "liability": "Health / Safety",
+        "best_approach": "Proactive AI elder companions (ElliQ) + telehealth nurse escalation."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            50.7,
+            72.4,
+            99.9
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            25.2,
+            40.7,
+            60.3
+          ],
+          "capex": [
+            20200.0,
+            31100.0,
+            49800.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 8: tech 42/100, risk 21/100, RAI 47/100, Health / Safety). Proactive AI elder companions (ElliQ) + telehealth nurse escalation."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_style_consultation_3d_head_c",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Style Consultation & 3D Head / Cowlick Mapping",
+      "phase": "Consult",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 48.3,
+        "econ": 98.0,
+        "risk": 71.2,
+        "rai": 63.3,
+        "liability": "Property / Churn",
+        "best_approach": "AI AR hair-try-on tablet assisting human stylist."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            15.8,
+            22.0,
+            29.7
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            19.4,
+            27.7,
+            38.2
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            10.6,
+            17.0,
+            25.2
+          ],
+          "capex": [
+            19100.0,
+            29400.0,
+            47100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 1: tech 48/100, risk 71/100, RAI 63/100, Property / Churn). AI AR hair-try-on tablet assisting human stylist."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_hair_washing_scalp_massage_t",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Hair Washing, Scalp Massage & Towel Drying",
+      "phase": "Wash",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 33.9,
+        "econ": 48.0,
+        "risk": 36.1,
+        "rai": 40.5,
+        "liability": "Health / Safety",
+        "best_approach": "Commercial automatic hair-wash hoods (Panasonic / Aqua Forte) in select Japanese salons."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            11.3,
+            15.7,
+            21.2
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            12.6,
+            18.1,
+            24.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            5.44,
+            8.78,
+            13.0
+          ],
+          "capex": [
+            20400.0,
+            31300.0,
+            50100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.72,
+            1.3,
+            2.86
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 2: tech 34/100, risk 36/100, RAI 40/100, Health / Safety). Commercial automatic hair-wash hoods (Panasonic / Aqua Forte) in select Japanese salons."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_wet_combing_parting_strand_t",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Wet Combing, Parting & Strand Tensioning",
+      "phase": "Cut",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 24.9,
+        "econ": 42.8,
+        "risk": 16.1,
+        "rai": 22.2,
+        "liability": "Health / Safety",
+        "best_approach": "100% human; lab prototypes use vacuum suction tubes (Stuff Made Here) which only work for rough uniform trims."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            8.8,
+            12.2,
+            16.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            9.84,
+            14.1,
+            19.4
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            3.21,
+            5.18,
+            7.66
+          ],
+          "capex": [
+            22000.0,
+            33800.0,
+            54100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 3: tech 25/100, risk 16/100, RAI 22/100, Health / Safety). 100% human; lab prototypes use vacuum suction tubes (Stuff Made Here) which only work for rough uniform trims."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_guarded_bulk_clipper_cutting",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Guarded Bulk Clipper Cutting (Buzz / Basic Sides)",
+      "phase": "Cut",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 30.4,
+        "econ": 51.8,
+        "risk": 3.0,
+        "rai": 22.4,
+        "liability": "Health / Safety",
+        "best_approach": "DIY $25 home clippers or human barber."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            8.8,
+            12.2,
+            16.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            9.84,
+            14.1,
+            19.4
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            3.83,
+            6.18,
+            9.15
+          ],
+          "capex": [
+            21200.0,
+            32600.0,
+            52100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 4: tech 30/100, risk 3/100, RAI 22/100, Health / Safety). DIY $25 home clippers or human barber."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_precision_scissor_layering_e",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Precision Scissor Layering & Ear-Zone Fade Blending",
+      "phase": "Cut",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 25.8,
+        "econ": 39.4,
+        "risk": 3.0,
+        "rai": 15.9,
+        "liability": "Catastrophic Harm",
+        "best_approach": "100% human barber/stylist — no credible autonomous commercial path on current horizon."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            7.2,
+            10.0,
+            13.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            8.05,
+            11.5,
+            15.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            2.71,
+            4.37,
+            6.47
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 5: tech 26/100, risk 3/100, RAI 16/100, Catastrophic Harm). 100% human barber/stylist — no credible autonomous commercial path on current horizon."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_straight_razor_neckline_bear",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Straight-Razor Neckline & Beard Detailing",
+      "phase": "Detail",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 25.3,
+        "econ": 40.1,
+        "risk": 3.0,
+        "rai": 15.5,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Human barber (or safe electric foil trimmers)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            15.8,
+            22.0,
+            29.7
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            17.7,
+            25.3,
+            34.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            5.86,
+            9.45,
+            14.0
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 6: tech 25/100, risk 3/100, RAI 16/100, Catastrophic Harm). Human barber (or safe electric foil trimmers)."
+        }
+      }
+    },
+    {
+      "id": "ra_haircut_cape_removal_floor_hair_swee",
+      "workflow_id": "haircut",
+      "workflow_name": "Haircut & Barbering",
+      "category": "Care & Personal",
+      "environment_type": "Human-Contact Service",
+      "name": "Cape Removal, Floor Hair Sweeping & Tool Sanitation",
+      "phase": "Reset",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 50.1,
+        "econ": 84.1,
+        "risk": 92.3,
+        "rai": 66.5,
+        "liability": "Trivial",
+        "best_approach": "Touchless salon vacuum stations (EyeVac) + human barber."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            19.8,
+            27.5,
+            37.1
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            1.5,
+            3.0,
+            6.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            24.5,
+            35.0,
+            48.3
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            1.27,
+            2.55,
+            5.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            14.5,
+            23.5,
+            34.7
+          ],
+          "capex": [
+            19500.0,
+            30100.0,
+            48100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            2.39,
+            4.35,
+            9.57
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 7: tech 50/100, risk 92/100, RAI 66/100, Trivial). Touchless salon vacuum stations (EyeVac) + human barber."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_grocery_bag_unpacking_fridge",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Grocery Bag Unpacking & Fridge Tetris",
+      "phase": "Stock",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 47.0,
+        "econ": 6.0,
+        "risk": 72.4,
+        "rai": 32.9,
+        "liability": "Property / Churn",
+        "best_approach": "Human; VLA demos (π0.5 / Figure Helix) can sort 10 items on a clear counter slowly (~4× slower than human)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            72.0,
+            100.0,
+            135.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            87.3,
+            125.0,
+            172.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            46.8,
+            75.5,
+            112.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 1: tech 47/100, risk 72/100, RAI 33/100, Property / Churn). Human; VLA demos (π0.5 / Figure Helix) can sort 10 items on a clear counter slowly (~4× slower than human)."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_varied_home_recipe_prep_pack",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Varied Home Recipe Prep & Package Opening",
+      "phase": "Prep",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 35.1,
+        "econ": 6.0,
+        "risk": 46.1,
+        "rai": 23.1,
+        "liability": "Health / Safety",
+        "best_approach": "Meal-kit pre-portioned delivery services or smart thermomix-style all-in-one bowls (bypassing robot hands)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            39.3,
+            54.5,
+            73.6
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            43.9,
+            62.8,
+            86.6
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.42,
+            0.85,
+            1.7
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            19.5,
+            31.4,
+            46.5
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            1.43,
+            2.6,
+            5.72
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 2: tech 35/100, risk 46/100, RAI 23/100, Health / Safety). Meal-kit pre-portioned delivery services or smart thermomix-style all-in-one bowls (bypassing robot hands)."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_multi_pan_stovetop_cooking_t",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Multi-Pan Stovetop Cooking & Timing",
+      "phase": "Cook",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 46.4,
+        "econ": 6.0,
+        "risk": 27.4,
+        "rai": 23.7,
+        "liability": "Health / Safety",
+        "best_approach": "Smart closed cooking appliances (Thermomix/Instant Pot); Mobile ALOHA demonstrated scripted shrimp cooking in lab."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            48.0,
+            66.7,
+            90.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            58.0,
+            82.8,
+            114.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            30.8,
+            49.7,
+            73.6
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 3: tech 46/100, risk 27/100, RAI 24/100, Health / Safety). Smart closed cooking appliances (Thermomix/Instant Pot); Mobile ALOHA demonstrated scripted shrimp cooking in lab."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_unstructured_table_clearing_",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Unstructured Table Clearing & Plate Bussing",
+      "phase": "Clear",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 51.5,
+        "econ": 6.0,
+        "risk": 76.5,
+        "rai": 36.9,
+        "liability": "Property / Churn",
+        "best_approach": "Physical Intelligence π0.5 / 1X NEO demos (working in unseen homes at ~3× slower than human speed)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            86.4,
+            120.0,
+            162.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.9,
+            1.8,
+            3.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            108.0,
+            154.0,
+            213.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.77,
+            1.53,
+            3.06
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            66.6,
+            107.0,
+            159.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            1.44,
+            2.61,
+            5.74
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 4: tech 52/100, risk 76/100, RAI 37/100, Property / Churn). Physical Intelligence π0.5 / 1X NEO demos (working in unseen homes at ~3× slower than human speed)."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_dishwasher_loading_unloading",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Dishwasher Loading & Unloading",
+      "phase": "Wash",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 49.1,
+        "econ": 6.0,
+        "risk": 73.8,
+        "rai": 36.6,
+        "liability": "Property / Churn",
+        "best_approach": "VLA research (π0.5 / Figure Helix); still struggles with tight tine placement and fragile stemware."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            61.7,
+            85.7,
+            116.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            75.9,
+            108.0,
+            150.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            41.8,
+            67.4,
+            99.8
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 5: tech 49/100, risk 74/100, RAI 37/100, Property / Churn). VLA research (π0.5 / Figure Helix); still struggles with tight tine placement and fragile stemware."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_hand_washing_cast_iron_burnt",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Hand-Washing Cast Iron, Burnt Pots & Sharp Knives",
+      "phase": "Wash",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 47.4,
+        "econ": 6.0,
+        "risk": 81.1,
+        "rai": 32.9,
+        "liability": "Rework / Waste",
+        "best_approach": "Human at sink; switching household to 100% dishwasher-safe stainless cookware bypasses the need."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            86.4,
+            120.0,
+            162.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            105.0,
+            150.0,
+            207.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.85,
+            1.7,
+            3.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            56.6,
+            91.3,
+            135.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.86,
+            5.2,
+            11.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 6: tech 47/100, risk 81/100, RAI 33/100, Rework / Waste). Human at sink; switching household to 100% dishwasher-safe stainless cookware bypasses the need."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_countertop_wiping_spill_clea",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Countertop Wiping, Spill Cleanup & Reset",
+      "phase": "Clean",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 48.6,
+        "econ": 6.0,
+        "risk": 92.1,
+        "rai": 40.3,
+        "liability": "Trivial",
+        "best_approach": "π0.5 / Mobile ALOHA / 1X NEO home prototypes."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            108.0,
+            150.0,
+            202.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.75,
+            3.5,
+            7.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            132.0,
+            189.0,
+            261.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            1.49,
+            2.98,
+            5.95
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            72.4,
+            117.0,
+            173.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            4.4,
+            8.0,
+            17.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 7: tech 49/100, risk 92/100, RAI 40/100, Trivial). π0.5 / Mobile ALOHA / 1X NEO home prototypes."
+        }
+      }
+    },
+    {
+      "id": "ra_home_kitchen_leftover_portioning_tupperwa",
+      "workflow_id": "home_kitchen",
+      "workflow_name": "Home Kitchen (Everyday Residential)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Leftover Portioning & Tupperware Lid Matching",
+      "phase": "Store",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 42.7,
+        "econ": 6.0,
+        "risk": 79.9,
+        "rai": 32.2,
+        "liability": "Rework / Waste",
+        "best_approach": "Human; standardized uniform glass containers reduce complexity significantly."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            144.0,
+            200.0,
+            270.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            170.0,
+            243.0,
+            335.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.85,
+            1.7,
+            3.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            85.6,
+            138.0,
+            204.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.86,
+            5.2,
+            11.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 8: tech 43/100, risk 80/100, RAI 32/100, Rework / Waste). Human; standardized uniform glass containers reduce complexity significantly."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_gathering_pocket_checking_fa",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Gathering, Pocket-Checking & Fabric/Color Sorting",
+      "phase": "Sort",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 40.8,
+        "econ": 6.0,
+        "risk": 63.8,
+        "rai": 30.6,
+        "liability": "Property / Churn",
+        "best_approach": "Roborock Z70 picks socks off floors; human checks pockets & fabric tags."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            154.0,
+            214.0,
+            289.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            180.0,
+            257.0,
+            354.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            0.42,
+            0.85,
+            1.7
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            88.0,
+            142.0,
+            210.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            1.43,
+            2.6,
+            5.72
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 1: tech 41/100, risk 64/100, RAI 31/100, Property / Churn). Roborock Z70 picks socks off floors; human checks pockets & fabric tags."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_washer_dryer_loading_dosing_",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Washer/Dryer Loading, Dosing & Transfer",
+      "phase": "Wash",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 45.6,
+        "econ": 7.5,
+        "risk": 90.8,
+        "rai": 40.5,
+        "liability": "Trivial",
+        "best_approach": "All-in-one auto-dosing heat-pump washer-dryer combo (holistic appliance redesign)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            154.0,
+            214.0,
+            289.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            1.75,
+            3.5,
+            7.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            185.0,
+            265.0,
+            366.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            1.49,
+            2.98,
+            5.95
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            97.5,
+            157.0,
+            233.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            4.4,
+            8.0,
+            17.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 2: tech 46/100, risk 91/100, RAI 40/100, Trivial). All-in-one auto-dosing heat-pump washer-dryer combo (holistic appliance redesign)."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_untangling_knotted_wet_dry_g",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Untangling Knotted Wet/Dry Garments & Inside-Out Sleeves",
+      "phase": "Prep",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 35.2,
+        "econ": 14.8,
+        "risk": 86.8,
+        "rai": 38.1,
+        "liability": "Trivial",
+        "best_approach": "Physical Intelligence π0 / π0.6 dual-arm VLA policies (2.5 hr continuous autonomous runs)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            135.0,
+            188.0,
+            253.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            151.0,
+            216.0,
+            298.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            1.7,
+            3.4,
+            6.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            67.2,
+            108.0,
+            160.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            4.4,
+            8.0,
+            17.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 3: tech 35/100, risk 87/100, RAI 38/100, Trivial). Physical Intelligence π0 / π0.6 dual-arm VLA policies (2.5 hr continuous autonomous runs)."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_garment_flattening_precision",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Garment Flattening & Precision Folding",
+      "phase": "Fold",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 40.4,
+        "econ": 36.5,
+        "risk": 89.3,
+        "rai": 51.3,
+        "liability": "Trivial",
+        "best_approach": "Commercial hotel folders (Jensen/Kannegiesser) for flat linens; π0.6 bimanual VLA for mixed garments."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            90.0,
+            125.0,
+            169.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            104.0,
+            149.0,
+            206.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            1.7,
+            3.4,
+            6.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            50.8,
+            82.0,
+            121.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            4.4,
+            8.0,
+            17.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 4: tech 40/100, risk 89/100, RAI 51/100, Trivial). Commercial hotel folders (Jensen/Kannegiesser) for flat linens; π0.6 bimanual VLA for mixed garments."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_hanger_threading_buttoning_w",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Hanger Threading, Buttoning & Wrinkle Steaming/Ironing",
+      "phase": "Finish",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 35.6,
+        "econ": 10.1,
+        "risk": 57.1,
+        "rai": 29.4,
+        "liability": "Property / Churn",
+        "best_approach": "Steam-closet appliances (LG Styler) or commercial dry-cleaner pneumatic shirt bucks."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            180.0,
+            250.0,
+            338.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            202.0,
+            289.0,
+            398.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            90.5,
+            146.0,
+            216.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            1.14,
+            2.08,
+            4.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 5: tech 36/100, risk 57/100, RAI 29/100, Property / Churn). Steam-closet appliances (LG Styler) or commercial dry-cleaner pneumatic shirt bucks."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_stain_inspection_targeted_pr",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Stain Inspection & Targeted Pre-Treatment",
+      "phase": "Prep",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 47.6,
+        "econ": 6.0,
+        "risk": 82.3,
+        "rai": 33.5,
+        "liability": "Rework / Waste",
+        "best_approach": "Human inspection before washing."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            270.0,
+            375.0,
+            506.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            1.25,
+            2.5,
+            5.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            329.0,
+            470.0,
+            648.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            1.06,
+            2.12,
+            4.25
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            178.0,
+            286.0,
+            424.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            3.58,
+            6.5,
+            14.3
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 6: tech 48/100, risk 82/100, RAI 34/100, Rework / Waste). Human inspection before washing."
+        }
+      }
+    },
+    {
+      "id": "ra_laundry_multi_room_delivery_drawer_c",
+      "workflow_id": "laundry",
+      "workflow_name": "Laundry (Sorting, Wash/Dry & Folding)",
+      "category": "Domestic",
+      "environment_type": "Unstructured Home",
+      "name": "Multi-Room Delivery & Drawer / Closet Put-Away",
+      "phase": "Put-away",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 50.0,
+        "econ": 6.0,
+        "risk": 93.8,
+        "rai": 38.0,
+        "liability": "Trivial",
+        "best_approach": "Human family members; 1X NEO targets this as a flagship home workflow."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            180.0,
+            250.0,
+            338.0
+          ],
+          "capex": [
+            945.0,
+            1600.0,
+            2400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            223.0,
+            318.0,
+            439.0
+          ],
+          "capex": [
+            4100.0,
+            6300.0,
+            9500.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.9,
+          "damage_pct": [
+            1.7,
+            3.4,
+            6.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            132.0,
+            212.0,
+            314.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.5,
+          "damage_pct": [
+            3.19,
+            5.8,
+            12.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Laundry (Sorting, Wash/Dry & Folding), step 7: tech 50/100, risk 94/100, RAI 38/100, Trivial). Human family members; 1X NEO targets this as a flagship home workflow."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_walk_in_receiving_cold_stora",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Walk-in Receiving & Cold-Storage Stocking",
+      "phase": "Inbound",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 59.2,
+        "econ": 18.0,
+        "risk": 88.1,
+        "rai": 43.5,
+        "liability": "Rework / Waste",
+        "best_approach": "Human prep crew; pre-portioned commissary delivery crates reduce labor instead of robots."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            612.0,
+            850.0,
+            1100.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.6,
+            1.2,
+            2.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            801.0,
+            1100.0,
+            1600.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.51,
+            1.02,
+            2.04
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            593.0,
+            957.0,
+            1400.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.96,
+            1.74,
+            3.83
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 1: tech 59/100, risk 88/100, RAI 44/100, Rework / Waste). Human prep crew; pre-portioned commissary delivery crates reduce labor instead of robots."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_produce_washing_peeling_knif",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Produce Washing, Peeling & Knife Dicing",
+      "phase": "Prepare",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 42.3,
+        "econ": 38.7,
+        "risk": 57.3,
+        "rai": 44.7,
+        "liability": "Health / Safety",
+        "best_approach": "Central commissary pre-cut bags + Robot Coupe mechanical food processors."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            340.0,
+            472.0,
+            638.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            400.0,
+            571.0,
+            788.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            200.0,
+            323.0,
+            478.0
+          ],
+          "capex": [
+            84600.0,
+            130100.0,
+            208200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            1.14,
+            2.08,
+            4.58
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 2: tech 42/100, risk 57/100, RAI 45/100, Health / Safety). Central commissary pre-cut bags + Robot Coupe mechanical food processors."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_standardized_frying_clamshel",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Standardized Frying & Clamshell Grilling",
+      "phase": "Cook",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 63.5,
+        "econ": 90.6,
+        "risk": 82.2,
+        "rai": 72.3,
+        "liability": "Rework / Waste",
+        "best_approach": "Miso Flippy 2 rail workcell or automated basket-lift fryers."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            382.0,
+            531.0,
+            717.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            514.0,
+            734.0,
+            1000.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            413.0,
+            667.0,
+            987.0
+          ],
+          "capex": [
+            77200.0,
+            118800.0,
+            190100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 3: tech 64/100, risk 82/100, RAI 72/100, Rework / Waste). Miso Flippy 2 rail workcell or automated basket-lift fryers."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_open_pan_saut_wok_toss_live_",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Open-Pan Sauté, Wok Toss & Live Seasoning",
+      "phase": "Cook",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 53.0,
+        "econ": 73.0,
+        "risk": 51.8,
+        "rai": 54.4,
+        "liability": "Health / Safety",
+        "best_approach": "Closed rotary induction wok cells (for standardized menus) or human line chefs."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            437.0,
+            607.0,
+            820.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.2,
+            0.4,
+            0.8
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            551.0,
+            787.0,
+            1100.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.17,
+            0.34,
+            0.68
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            354.0,
+            571.0,
+            845.0
+          ],
+          "capex": [
+            88300.0,
+            135800.0,
+            217300.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.32,
+            0.58,
+            1.28
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 4: tech 53/100, risk 52/100, RAI 54/100, Health / Safety). Closed rotary induction wok cells (for standardized menus) or human line chefs."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_bowl_plate_assembly_garnish",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Bowl / Plate Assembly & Garnish",
+      "phase": "Assemble",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 78.0,
+        "econ": 96.2,
+        "risk": 89.4,
+        "rai": 81.7,
+        "liability": "Rework / Waste",
+        "best_approach": "Sweetgreen Infinite Kitchen vertical-dispenser conveyor makeline."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            437.0,
+            607.0,
+            820.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            637.0,
+            910.0,
+            1300.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            621.0,
+            1000.0,
+            1500.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.23,
+            0.42,
+            0.94
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 5: tech 78/100, risk 89/100, RAI 82/100, Rework / Waste). Sweetgreen Infinite Kitchen vertical-dispenser conveyor makeline."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_dish_pit_scraping_racking_sa",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Dish Pit Scraping, Racking & Sanitization",
+      "phase": "Wash",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 57.1,
+        "econ": 77.9,
+        "risk": 82.7,
+        "rai": 65.5,
+        "liability": "Property / Churn",
+        "best_approach": "Commercial conveyor rack washers + Dishcraft-style magnetic-tray scraping cells."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            510.0,
+            708.0,
+            956.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            659.0,
+            942.0,
+            1300.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            467.0,
+            753.0,
+            1100.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            1.2,
+            2.17,
+            4.79
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 6: tech 57/100, risk 83/100, RAI 66/100, Property / Churn). Commercial conveyor rack washers + Dishcraft-style magnetic-tray scraping cells."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_close_down_grill_scraping_fl",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Close-Down Grill Scraping, Floor Degreasing & Hood Sanitation",
+      "phase": "Support",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 54.0,
+        "econ": 9.5,
+        "risk": 60.8,
+        "rai": 31.5,
+        "liability": "Health / Safety",
+        "best_approach": "Human closing crew; self-cleaning combi ovens (Rational) show clean-in-place (CIP) plumbing is the real solution."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            612.0,
+            850.0,
+            1100.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            776.0,
+            1100.0,
+            1500.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            511.0,
+            824.0,
+            1200.0
+          ],
+          "capex": [
+            88300.0,
+            135800.0,
+            217300.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 7: tech 54/100, risk 61/100, RAI 32/100, Health / Safety). Human closing crew; self-cleaning combi ovens (Rational) show clean-in-place (CIP) plumbing is the real solution."
+        }
+      }
+    },
+    {
+      "id": "ra_restaurant_kitchen_peak_rush_exception_allergen",
+      "workflow_id": "restaurant_kitchen",
+      "workflow_name": "Commercial Restaurant Kitchen",
+      "category": "Food & Hospitality",
+      "environment_type": "Commercial Back-of-House",
+      "name": "Peak-Rush Exception & Allergen Coordination",
+      "phase": "Service",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 50.8,
+        "econ": 45.8,
+        "risk": 3.0,
+        "rai": 24.1,
+        "liability": "Catastrophic Harm",
+        "best_approach": "Human expeditor / shift manager overseeing semi-automated stations."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            1000.0,
+            1400.0,
+            1900.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1300.0,
+            1800.0,
+            2500.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            768.0,
+            1200.0,
+            1800.0
+          ],
+          "capex": [
+            92000.0,
+            141500.0,
+            226400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.04,
+            0.07,
+            0.16
+          ],
+          "consumable": 0.01,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 8: tech 51/100, risk 3/100, RAI 24/100, Catastrophic Harm). Human expeditor / shift manager overseeing semi-automated stations."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_goods_to_person_pod_pallet_a",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Goods-to-Person Pod & Pallet AMR Transport",
+      "phase": "Inbound",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 69.8,
+        "econ": 97.5,
+        "risk": 80.2,
+        "rai": 80.0,
+        "liability": "Rework / Waste",
+        "best_approach": "Amazon Proteus / Kiva / Locus / AutoStore fleets (fully production proven)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            720.0,
+            1000.0,
+            1400.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1000.0,
+            1400.0,
+            2000.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            895.0,
+            1400.0,
+            2100.0
+          ],
+          "capex": [
+            78900.0,
+            121400.0,
+            194300.0
+          ],
+          "operators": 0.25,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.16,
+            0.29,
+            0.64
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 1: tech 70/100, risk 80/100, RAI 80/100, Rework / Waste). Amazon Proteus / Kiva / Locus / AutoStore fleets (fully production proven)."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_case_palletizing_tote_to_con",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Case Palletizing & Tote-to-Conveyor Transfer",
+      "phase": "Prepare",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 74.2,
+        "econ": 95.0,
+        "risk": 89.1,
+        "rai": 82.9,
+        "liability": "Rework / Waste",
+        "best_approach": "Industrial palletizing arms + Agility Digit (for human-spaced tote aisles)."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            960.0,
+            1300.0,
+            1800.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.15,
+            0.3,
+            0.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1400.0,
+            2000.0,
+            2700.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.13,
+            0.26,
+            0.51
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1300.0,
+            2100.0,
+            3100.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.14,
+            0.26,
+            0.56
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 2: tech 74/100, risk 89/100, RAI 83/100, Rework / Waste). Industrial palletizing arms + Agility Digit (for human-spaced tote aisles)."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_mixed_sku_suction_jaw_bin_pi",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Mixed-SKU Suction / Jaw Bin Picking",
+      "phase": "Process",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 70.6,
+        "econ": 95.5,
+        "risk": 89.4,
+        "rai": 80.4,
+        "liability": "Rework / Waste",
+        "best_approach": "Amazon Sparrow / Covariant RFM-1 / RightHand Robotics."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            785.0,
+            1100.0,
+            1500.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1100.0,
+            1600.0,
+            2200.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            991.0,
+            1600.0,
+            2400.0
+          ],
+          "capex": [
+            86600.0,
+            133200.0,
+            213100.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 3: tech 71/100, risk 89/100, RAI 80/100, Rework / Waste). Amazon Sparrow / Covariant RFM-1 / RightHand Robotics."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_polybag_soft_apparel_inducti",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Polybag & Soft Apparel Induction Sorting",
+      "phase": "Process",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 71.9,
+        "econ": 96.1,
+        "risk": 98.0,
+        "rai": 82.2,
+        "liability": "Rework / Waste",
+        "best_approach": "Covariant / Amazon Robin induction robotic arms."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            1200.0,
+            1700.0,
+            2300.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1700.0,
+            2500.0,
+            3400.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1600.0,
+            2600.0,
+            3800.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 4: tech 72/100, risk 98/100, RAI 82/100, Rework / Waste). Covariant / Amazon Robin induction robotic arms."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_right_size_box_packing_void_",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Right-Size Box Packing, Void-Fill & Labeling",
+      "phase": "Pack",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 82.7,
+        "econ": 96.9,
+        "risk": 96.0,
+        "rai": 86.5,
+        "liability": "Property / Churn",
+        "best_approach": "Automated auto-baggers + CMC CartonWrap machines."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            1200.0,
+            1700.0,
+            2300.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.2,
+            0.4,
+            0.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1800.0,
+            2600.0,
+            3600.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.17,
+            0.34,
+            0.68
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1900.0,
+            3000.0,
+            4500.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.19,
+            0.34,
+            0.75
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 5: tech 83/100, risk 96/100, RAI 86/100, Property / Churn). Automated auto-baggers + CMC CartonWrap machines."
+        }
+      }
+    },
+    {
+      "id": "ra_warehouse_benchmark_leaking_crushed_parcel_conve",
+      "workflow_id": "warehouse_benchmark",
+      "workflow_name": "Warehouse Fulfillment (Industrial Benchmark)",
+      "category": "Industrial Benchmark",
+      "environment_type": "Structured Factory",
+      "name": "Leaking / Crushed Parcel & Conveyor Jam Clearing",
+      "phase": "Support",
+      "changeover_min": 3,
+      "ra_scores": {
+        "tech": 61.8,
+        "econ": 92.6,
+        "risk": 83.5,
+        "rai": 56.2,
+        "liability": "Rework / Waste",
+        "best_approach": "1 human problem-solver per 30–50 autonomous robots."
+      },
+      "options": {
+        "human": {
+          "rate": [
+            2200.0,
+            3000.0,
+            4100.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            2900.0,
+            4100.0,
+            5700.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            2200.0,
+            3600.0,
+            5300.0
+          ],
+          "capex": [
+            90400.0,
+            139100.0,
+            222500.0
+          ],
+          "operators": 0.25,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 6: tech 62/100, risk 84/100, RAI 56/100, Rework / Waste). 1 human problem-solver per 30–50 autonomous robots."
+        }
+      }
+    }
+  ]
+}

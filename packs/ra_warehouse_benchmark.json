@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "id": "ra_warehouse_benchmark",
+  "name": "Warehouse Fulfillment (Industrial Benchmark)",
+  "description": "Reference baseline showing WHY modern fulfillment centers (Amazon, GXO, Ocado) ARE automated: structured rigid/packaged SKUs, 22 hr/day utilization, modular zones, and low bodily-harm risk.",
+  "category": "RobotAtlas · Industrial Benchmark",
+  "environment_type": "Structured Factory",
+  "space_profile": "warehouse",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Modular Sub-Units Viable (Gold-Standard Contrast).",
+    "Risk & liability limit: Forgiving 1-in-1,000 error profile ($8–$20 damaged parcel/mis-pick) inside fenced or safety-LiDAR zones with zero human bodily contact.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "order",
+  "tags": [],
+  "lot_qty": 40,
+  "pallet_qty": 80,
+  "defaults": {
+    "facility": {
+      "length_m": 80,
+      "width_m": 50,
+      "height_m": 10,
+      "shifts": 2,
+      "hours_per_shift": 10,
+      "days_per_year": 330,
+      "arrival_window_h": 14,
+      "buffer_days": 1,
+      "region": "us"
+    },
+    "demand": {
+      "standard_box": 2200,
+      "polybag_apparel": 1800,
+      "mixed_tote": 800
+    }
+  },
+  "products": [
+    {
+      "id": "standard_box",
+      "name": "Standard carton order",
+      "value_per_unit": [
+        18,
+        35,
+        70
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          5,
+          35
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional warehouse holding band for Standard carton order. Confirm for your site."
+      }
+    },
+    {
+      "id": "polybag_apparel",
+      "name": "Polybag / apparel",
+      "value_per_unit": [
+        14,
+        28,
+        55
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          5,
+          35
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional warehouse holding band for Polybag / apparel. Confirm for your site."
+      }
+    },
+    {
+      "id": "mixed_tote",
+      "name": "Mixed multi-SKU order",
+      "value_per_unit": [
+        25,
+        50,
+        95
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          5,
+          35
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional warehouse holding band for Mixed multi-SKU order. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "goods_to_person_pod_pallet_a",
+      "name": "Goods-to-Person Pod & Pallet AMR Transport",
+      "phase": "Inbound",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            720.0,
+            1000.0,
+            1400.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1000.0,
+            1400.0,
+            2000.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            895.0,
+            1400.0,
+            2100.0
+          ],
+          "capex": [
+            78900.0,
+            121400.0,
+            194300.0
+          ],
+          "operators": 0.25,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.16,
+            0.29,
+            0.64
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 1: tech 70/100, risk 80/100, RAI 80/100, Rework / Waste). Amazon Proteus / Kiva / Locus / AutoStore fleets (fully production proven)."
+        }
+      },
+      "changeover_min": 5
+    },
+    {
+      "id": "case_palletizing_tote_to_con",
+      "name": "Case Palletizing & Tote-to-Conveyor Transfer",
+      "phase": "Prepare",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            960.0,
+            1300.0,
+            1800.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.15,
+            0.3,
+            0.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1400.0,
+            2000.0,
+            2700.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.13,
+            0.26,
+            0.51
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1300.0,
+            2100.0,
+            3100.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.14,
+            0.26,
+            0.56
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 2: tech 74/100, risk 89/100, RAI 83/100, Rework / Waste). Industrial palletizing arms + Agility Digit (for human-spaced tote aisles)."
+        }
+      },
+      "changeover_min": 5
+    },
+    {
+      "id": "mixed_sku_suction_jaw_bin_pi",
+      "name": "Mixed-SKU Suction / Jaw Bin Picking",
+      "phase": "Process",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            785.0,
+            1100.0,
+            1500.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1100.0,
+            1600.0,
+            2200.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            991.0,
+            1600.0,
+            2400.0
+          ],
+          "capex": [
+            86600.0,
+            133200.0,
+            213100.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 3: tech 71/100, risk 89/100, RAI 80/100, Rework / Waste). Amazon Sparrow / Covariant RFM-1 / RightHand Robotics."
+        }
+      },
+      "changeover_min": 5
+    },
+    {
+      "id": "polybag_soft_apparel_inducti",
+      "name": "Polybag & Soft Apparel Induction Sorting",
+      "phase": "Process",
+      "products": [
+        "polybag_apparel",
+        "mixed_tote"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            1200.0,
+            1700.0,
+            2300.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1700.0,
+            2500.0,
+            3400.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1600.0,
+            2600.0,
+            3800.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 4: tech 72/100, risk 98/100, RAI 82/100, Rework / Waste). Covariant / Amazon Robin induction robotic arms."
+        }
+      },
+      "changeover_min": 5
+    },
+    {
+      "id": "right_size_box_packing_void_",
+      "name": "Right-Size Box Packing, Void-Fill & Labeling",
+      "phase": "Pack",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            1200.0,
+            1700.0,
+            2300.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.2,
+            0.4,
+            0.8
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1800.0,
+            2600.0,
+            3600.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.17,
+            0.34,
+            0.68
+          ],
+          "consumable": 0.0,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            1900.0,
+            3000.0,
+            4500.0
+          ],
+          "capex": [
+            82800.0,
+            127300.0,
+            203700.0
+          ],
+          "operators": 0.12,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.19,
+            0.34,
+            0.75
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 5: tech 83/100, risk 96/100, RAI 86/100, Property / Churn). Automated auto-baggers + CMC CartonWrap machines."
+        }
+      },
+      "changeover_min": 5
+    },
+    {
+      "id": "leaking_crushed_parcel_conve",
+      "name": "Leaking / Crushed Parcel & Conveyor Jam Clearing",
+      "phase": "Support",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            2200.0,
+            3000.0,
+            4100.0
+          ],
+          "capex": [
+            2700.0,
+            4500.0,
+            6800.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 13.5,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            2900.0,
+            4100.0,
+            5700.0
+          ],
+          "capex": [
+            24400.0,
+            37600.0,
+            56400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 17.1,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            2200.0,
+            3600.0,
+            5300.0
+          ],
+          "capex": [
+            90400.0,
+            139100.0,
+            222500.0
+          ],
+          "operators": 0.25,
+          "kw": 3.5,
+          "footprint_m2": 22.5,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Warehouse Fulfillment (Industrial Benchmark), step 6: tech 62/100, risk 84/100, RAI 56/100, Rework / Waste). 1 human problem-solver per 30–50 autonomous robots."
+        }
+      },
+      "changeover_min": 5
+    }
+  ]
+}

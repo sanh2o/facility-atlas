@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "id": "ra_elder_care",
+  "name": "Elder Care & Assisted Living",
+  "description": "High-empathy, high-liability daily living assistance (ADLs) for frail older adults: medication, transfers, bathing, dressing, feeding, and companionship.",
+  "category": "RobotAtlas · Care & Personal",
+  "environment_type": "Human-Contact Service",
+  "space_profile": "service",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Split Reality: Monitoring Works; Physical Contact Blocked by Liability.",
+    "Risk & liability limit: 1-in-1,000 failure (wrong pill, dropped frail elder, scalding bath, choking bite) can be fatal — zero-tolerance liability wall.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "care_task",
+  "tags": [],
+  "lot_qty": 4,
+  "pallet_qty": 50,
+  "defaults": {
+    "facility": {
+      "length_m": 30,
+      "width_m": 20,
+      "height_m": 3.5,
+      "shifts": 2,
+      "hours_per_shift": 8,
+      "days_per_year": 365,
+      "arrival_window_h": 13,
+      "buffer_days": 0,
+      "region": "us"
+    },
+    "demand": {
+      "monitoring_meds": 42,
+      "mobility_hygiene": 30,
+      "meals_errands": 24
+    }
+  },
+  "products": [
+    {
+      "id": "monitoring_meds",
+      "name": "Meds & vitals check",
+      "value_per_unit": [
+        15,
+        30,
+        60
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          18,
+          25
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional service holding band for Meds & vitals check. Confirm for your site."
+      }
+    },
+    {
+      "id": "mobility_hygiene",
+      "name": "Transfer, bath & dressing",
+      "value_per_unit": [
+        35,
+        65,
+        120
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          18,
+          25
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional service holding band for Transfer, bath & dressing. Confirm for your site."
+      }
+    },
+    {
+      "id": "meals_errands",
+      "name": "Meals, errands & cueing",
+      "value_per_unit": [
+        12,
+        24,
+        45
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          18,
+          25
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional service holding band for Meals, errands & cueing. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "medication_dispensing_intake",
+      "name": "Medication Dispensing & Intake Verification",
+      "phase": "Clinical",
+      "products": [
+        "monitoring_meds"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            55.3,
+            78.9,
+            109.0
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            37.6,
+            60.7,
+            89.9
+          ],
+          "capex": [
+            21000.0,
+            32300.0,
+            51600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.04,
+            0.07,
+            0.16
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 1: tech 55/100, risk 3/100, RAI 43/100, Catastrophic Harm). Locked smart pill dispensers (Hero, Pria) + remote nurse alert escalation."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "vital_monitoring_fall_detect",
+      "name": "Vital Monitoring, Fall Detection & Night Check-Ins",
+      "phase": "Clinical",
+      "products": [
+        "monitoring_meds",
+        "mobility_hygiene"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            30.9,
+            42.9,
+            57.9
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            36.8,
+            52.5,
+            72.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.04,
+            0.09,
+            0.17
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            19.0,
+            30.6,
+            45.3
+          ],
+          "capex": [
+            20200.0,
+            31100.0,
+            49800.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.14,
+            0.26,
+            0.57
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 2: tech 44/100, risk 14/100, RAI 47/100, Health / Safety). Ambient mmWave fall-detection radar (Vayyar/SafelyYou) + autonomous hallway patrol bots."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "bed_to_wheelchair_toilet_phy",
+      "name": "Bed-to-Wheelchair / Toilet Physical Transfer",
+      "phase": "Physical",
+      "products": [
+        "mobility_hygiene"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            27.0,
+            37.5,
+            50.6
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            30.2,
+            43.1,
+            59.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            11.0,
+            17.8,
+            26.3
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 3: tech 28/100, risk 3/100, RAI 24/100, Catastrophic Harm). Ceiling Hoyer sling hoists + Panasonic Resyone robotic transformer bed (ISO 13482 certified)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "bathing_toileting_skin_safe_",
+      "name": "Bathing, Toileting & Skin-Safe Hygiene",
+      "phase": "Physical",
+      "products": [
+        "mobility_hygiene"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            27.0,
+            37.5,
+            50.6
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            30.2,
+            43.1,
+            59.5
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            11.8,
+            19.1,
+            28.2
+          ],
+          "capex": [
+            23200.0,
+            35700.0,
+            57200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 4: tech 31/100, risk 3/100, RAI 18/100, Catastrophic Harm). Human caregiver + smart bidet toilets + walk-in thermostatic safety tubs."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "dressing_compression_socks_f",
+      "name": "Dressing, Compression Socks & Footwear Assistance",
+      "phase": "Physical",
+      "products": [
+        "mobility_hygiene"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            36.0,
+            50.0,
+            67.5
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            40.2,
+            57.5,
+            79.3
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            13.6,
+            21.9,
+            32.4
+          ],
+          "capex": [
+            22100.0,
+            34000.0,
+            54400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 5: tech 26/100, risk 3/100, RAI 15/100, Health / Safety). Human caregiver + adaptive magnetic/open-back elder apparel."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "meal_delivery_hydration_prom",
+      "name": "Meal Delivery, Hydration Prompting & Assisted Feeding",
+      "phase": "Daily Living",
+      "products": [
+        "meals_errands"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            36.0,
+            50.0,
+            67.5
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            40.4,
+            57.8,
+            79.7
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            18.2,
+            29.3,
+            43.3
+          ],
+          "capex": [
+            21300.0,
+            32800.0,
+            52500.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 6: tech 36/100, risk 3/100, RAI 24/100, Catastrophic Harm). Hallway delivery AMRs (Servi/Moxi) + user-triggered assistive feeders (Obi / Hello Robot Stretch)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "household_fetch_door_opening",
+      "name": "Household Fetch, Door Opening & Light Errands",
+      "phase": "Daily Living",
+      "products": [
+        "meals_errands"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            1.25,
+            2.5,
+            5.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            54.3,
+            77.6,
+            107.0
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            1.06,
+            2.12,
+            4.25
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            34.6,
+            55.9,
+            82.7
+          ],
+          "capex": [
+            20600.0,
+            31700.0,
+            50700.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            1.99,
+            3.62,
+            7.98
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 7: tech 53/100, risk 91/100, RAI 69/100, Trivial). Hello Robot Stretch 3 (hybrid autonomous + remote/user control)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "emotional_comfort_cognitive_",
+      "name": "Emotional Comfort, Cognitive Cueing & Medical Triage",
+      "phase": "Clinical",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            43.2,
+            60.0,
+            81.0
+          ],
+          "capex": [
+            1500.0,
+            2500.0,
+            3700.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 9.0,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            50.7,
+            72.4,
+            99.9
+          ],
+          "capex": [
+            7700.0,
+            11800.0,
+            17700.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 11.4,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            25.2,
+            40.7,
+            60.3
+          ],
+          "capex": [
+            20200.0,
+            31100.0,
+            49800.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 15.0,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Elder Care & Assisted Living, step 8: tech 42/100, risk 21/100, RAI 47/100, Health / Safety). Proactive AI elder companions (ElliQ) + telehealth nurse escalation."
+        }
+      },
+      "changeover_min": 2
+    }
+  ]
+}

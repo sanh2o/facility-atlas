@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "id": "ra_coffeeshop",
+  "name": "Specialty Coffee Shop (Barista)",
+  "description": "High-volume espresso extraction, milk microfoam steaming, iced/blended drinks, pastry warming, counter upkeep, and warm customer hospitality.",
+  "category": "RobotAtlas · Food & Hospitality",
+  "environment_type": "Commercial Front-of-House",
+  "space_profile": "commercial",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Kiosk Cell Proven; Full Cafe Remains Hybrid.",
+    "Risk & liability limit: Low physical harm risk (enclosed behind glass), EXCEPT scalding 90°C lid pops or dairy/nut milk cross-contact on severe allergies.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "drink",
+  "tags": [
+    "food"
+  ],
+  "lot_qty": 10,
+  "pallet_qty": 150,
+  "defaults": {
+    "facility": {
+      "length_m": 12,
+      "width_m": 8,
+      "height_m": 3.5,
+      "shifts": 2,
+      "hours_per_shift": 6.5,
+      "days_per_year": 355,
+      "arrival_window_h": 10,
+      "buffer_days": 1,
+      "region": "us"
+    },
+    "demand": {
+      "espresso_milk": 380,
+      "iced_blended": 220,
+      "pastry_combo": 115
+    }
+  },
+  "products": [
+    {
+      "id": "espresso_milk",
+      "name": "Hot espresso & latte",
+      "value_per_unit": [
+        3.5,
+        5.5,
+        8.0
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          1,
+          4
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Hot espresso & latte. Confirm for your site."
+      }
+    },
+    {
+      "id": "iced_blended",
+      "name": "Iced / blended drink",
+      "value_per_unit": [
+        4.0,
+        6.2,
+        9.0
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          1,
+          4
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Iced / blended drink. Confirm for your site."
+      }
+    },
+    {
+      "id": "pastry_combo",
+      "name": "Coffee + warmed pastry",
+      "value_per_unit": [
+        5.5,
+        8.5,
+        13.0
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          15,
+          22
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Coffee + warmed pastry. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "order_intake_customization_p",
+      "name": "Order Intake, Customization & POS Queueing",
+      "phase": "Order",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            283.0,
+            393.0,
+            530.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            364.0,
+            520.0,
+            717.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            253.0,
+            408.0,
+            604.0
+          ],
+          "capex": [
+            39400.0,
+            60600.0,
+            97000.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 1: tech 56/100, risk 82/100, RAI 73/100, Rework / Waste). Mobile app + touchscreen kiosk ordering."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "grinding_dosing_tamping_espr",
+      "name": "Grinding, Dosing, Tamping & Espresso Extraction",
+      "phase": "Brew",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            180.0,
+            250.0,
+            338.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            252.0,
+            360.0,
+            496.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            227.0,
+            366.0,
+            541.0
+          ],
+          "capex": [
+            43500.0,
+            66900.0,
+            107100.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.4,
+            0.72,
+            1.59
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 2: tech 70/100, risk 85/100, RAI 81/100, Rework / Waste). Super-automatic commercial espresso systems (Eversys / Mastrena) or Artly cobot arm."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "milk_steaming_microfoam_latt",
+      "name": "Milk Steaming, Microfoam & Latte Art Pouring",
+      "phase": "Brew",
+      "products": [
+        "espresso_milk",
+        "pastry_combo"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            220.0,
+            306.0,
+            412.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            305.0,
+            435.0,
+            600.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            267.0,
+            431.0,
+            638.0
+          ],
+          "capex": [
+            47600.0,
+            73200.0,
+            117100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 3: tech 69/100, risk 88/100, RAI 79/100, Rework / Waste). Artly Robotic Barista / Ubermilk + Eversys automated foaming."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "iced_blended_drink_assembly_",
+      "name": "Iced/Blended Drink Assembly, Syrups & Cup Lidding",
+      "phase": "Assemble",
+      "products": [
+        "iced_blended"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            248.0,
+            344.0,
+            464.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            351.0,
+            501.0,
+            692.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            324.0,
+            523.0,
+            775.0
+          ],
+          "capex": [
+            45500.0,
+            70100.0,
+            112100.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.37
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 4: tech 73/100, risk 60/100, RAI 72/100, Health / Safety). Botrista DrinkBot + automated cup-sealing film machines (as in boba shops)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "pastry_retrieval_oven_warmin",
+      "name": "Pastry Retrieval, Oven Warming & Paper Bagging",
+      "phase": "Assemble",
+      "products": [
+        "pastry_combo"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            396.0,
+            550.0,
+            742.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.6,
+            1.2,
+            2.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            468.0,
+            669.0,
+            923.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.51,
+            1.02,
+            2.04
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            238.0,
+            383.0,
+            567.0
+          ],
+          "capex": [
+            49600.0,
+            76300.0,
+            122100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            1.72,
+            3.12,
+            6.86
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 5: tech 43/100, risk 79/100, RAI 51/100, Rework / Waste). Human barista or pre-packaged grab-and-go vending boxes."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "milk_bean_hopper_restocking_",
+      "name": "Milk/Bean Hopper Restocking, Purge & Deep Descaling",
+      "phase": "Support",
+      "products": "*",
+      "options": {
+        "human": {
+          "hours": [
+            0.75,
+            1.0,
+            1.4
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 2,
+          "kw": 1.5,
+          "footprint_m2": 2.9,
+          "consumable_per_day": 18,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "hours": [
+            0.56,
+            0.75,
+            1.05
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 1,
+          "kw": 3.5,
+          "footprint_m2": 3.6,
+          "consumable_per_day": 18,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "hours": [
+            0.73,
+            1.05,
+            1.58
+          ],
+          "capex": [
+            49600.0,
+            76300.0,
+            122100.0
+          ],
+          "operators": 0.25,
+          "kw": 5.0,
+          "footprint_m2": 4.2,
+          "consumable_per_day": 20,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 6: tech 48/100, risk 36/100, RAI 29/100, Health / Safety). Automated CIP rinse cycles + 1×/day roving human service tech covering 5–8 kiosks."
+        }
+      },
+      "kind": "daily"
+    },
+    {
+      "id": "morning_rush_pacing_fault_re",
+      "name": "Morning Rush Pacing, Fault Recovery & Cafe Hospitality",
+      "phase": "Service",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            495.0,
+            688.0,
+            928.0
+          ],
+          "capex": [
+            1800.0,
+            2900.0,
+            4400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            605.0,
+            864.0,
+            1200.0
+          ],
+          "capex": [
+            14400.0,
+            22200.0,
+            33200.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.0,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            329.0,
+            530.0,
+            785.0
+          ],
+          "capex": [
+            45500.0,
+            70100.0,
+            112100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.2,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Specialty Coffee Shop (Barista), step 7: tech 48/100, risk 75/100, RAI 52/100, Property / Churn). Remote monitoring + on-site staff or hybrid human-host + automated espresso bar."
+        }
+      },
+      "changeover_min": 2
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "fresh_produce",
+  "name": "Fresh produce packhouse",
+  "description": "Receive, condition, grade, pack and ship tomatoes, bananas and kiwifruit in one building.",
+  "unit": "kg",
+  "tags": ["food"],
+  "lot_qty": 100,
+  "pallet_qty": 800,
+  "defaults": {
+    "facility": {"length_m": 60, "width_m": 40, "height_m": 9, "shifts": 2, "hours_per_shift": 8, "days_per_year": 300, "arrival_window_h": 6, "buffer_days": 2, "region": "us"},
+    "demand": {"tomato": 10000, "banana": 6000, "kiwi": 4000}
+  },
+  "products": [
+    {"id": "tomato", "name": "Tomato", "value_per_unit": [1.0, 1.4, 2.0], "ev": "estimate",
+     "storage": {"temp_c": [12.5, 20], "ethylene_producer": true, "ethylene_sensitive": true, "status": "needs_check", "note": "UC Davis gives 20 C for ripening and warns of cumulative chilling injury. The exact storage lower bound was not confirmed, so 12.5 C is provisional.", "source": "https://postharvest.ucdavis.edu/node/8181", "checked": "2026-11-23"}},
+    {"id": "banana", "name": "Banana", "value_per_unit": [0.6, 0.9, 1.3], "ev": "estimate",
+     "storage": {"temp_c": [13, 14], "ethylene_producer": true, "ethylene_sensitive": true, "status": "excerpt", "note": "UC Davis optimum is 13 to 14 C, with chilling injury below 13 C. Ripening uses 100 to 150 ppm ethylene.", "source": "https://postharvest.ucdavis.edu/node/5196", "checked": "2026-11-23"}},
+    {"id": "kiwi", "name": "Kiwifruit", "value_per_unit": [1.8, 2.5, 3.6], "ev": "estimate",
+     "storage": {"temp_c": [0, 1], "ethylene_producer": false, "ethylene_sensitive": true, "status": "excerpt", "note": "UC Davis gives 0 C storage. Ethylene at 5 to 10 ppb induces softening, so keep it away from ripening fruit.", "source": "https://postharvest.ucdavis.edu/node/5301", "checked": "2026-11-23"}}
+  ],
+  "steps": [
+    {"id": "unload", "name": "Unload truck", "phase": "Inbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [3000, 5000, 8000], "capex": [25000, 35000, 50000], "operators": 1, "kw": 3, "footprint_m2": 18, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [4000, 6500, 9000], "capex": [60000, 90000, 140000], "operators": 1, "kw": 6, "footprint_m2": 24, "damage_pct": [0.02, 0.05, 0.12], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [2000, 3800, 6000], "capex": [150000, 230000, 380000], "operators": 0.15, "kw": 6, "footprint_m2": 30, "damage_pct": [0.03, 0.1, 0.3], "consumable": 0, "trl": [6, 7, 8], "note": "Autonomous truck unloading of mixed pallets is still maturing."}
+    }},
+    {"id": "inbound_qc", "name": "Inbound quality check", "phase": "Inbound", "products": "*", "changeover_min": 5, "options": {
+      "human": {"rate": [1500, 2500, 4000], "capex": [3000, 6000, 12000], "operators": 1, "kw": 0.2, "footprint_m2": 6, "damage_pct": [0, 0.02, 0.05], "consumable": 0.001, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [2500, 4000, 6000], "capex": [20000, 40000, 70000], "operators": 0.5, "kw": 0.6, "footprint_m2": 6, "damage_pct": [0, 0.02, 0.05], "consumable": 0.001, "trl": [7, 8, 9]},
+      "robot": {"rate": [3000, 5000, 8000], "capex": [60000, 110000, 180000], "operators": 0.1, "kw": 1, "footprint_m2": 8, "damage_pct": [0, 0.02, 0.08], "consumable": 0.001, "trl": [6, 7, 8], "note": "Inline sensing can miss internal defects without destructive sampling."}
+    }},
+    {"id": "stage_cold", "name": "Put away to temperature zone", "phase": "Inbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [3000, 4500, 7000], "capex": [25000, 35000, 50000], "operators": 1, "kw": 3, "footprint_m2": 12, "damage_pct": [0.02, 0.05, 0.12], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [3500, 5000, 7500], "capex": [40000, 60000, 90000], "operators": 1, "kw": 3, "footprint_m2": 12, "damage_pct": [0.02, 0.04, 0.1], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [2500, 4000, 6500], "capex": [90000, 150000, 240000], "operators": 0.1, "kw": 3, "footprint_m2": 14, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0, "trl": [7, 8, 9], "note": "Autonomous forklifts work best on clean, repeatable pallet lanes."}
+    }},
+    {"id": "dump_singulate", "name": "Tip and singulate", "phase": "Prepare", "products": ["tomato", "kiwi"], "changeover_min": 15, "options": {
+      "human": {"rate": [1800, 3000, 4500], "capex": [12000, 22000, 40000], "operators": 1, "kw": 1, "footprint_m2": 12, "damage_pct": [0.2, 0.5, 1.2], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [2500, 4000, 6000], "capex": [35000, 60000, 95000], "operators": 1, "kw": 3, "footprint_m2": 14, "damage_pct": [0.1, 0.3, 0.8], "consumable": 0, "trl": [9, 9, 9]},
+      "robot": {"rate": [3000, 5000, 7500], "capex": [90000, 140000, 220000], "operators": 0.15, "kw": 5, "footprint_m2": 18, "damage_pct": [0.1, 0.3, 0.9], "consumable": 0, "trl": [8, 9, 9]}
+    }},
+    {"id": "wash", "name": "Wash and sanitise", "phase": "Prepare", "products": ["tomato"], "changeover_min": 20, "options": {
+      "human": {"rate": [1500, 2500, 4000], "capex": [30000, 50000, 90000], "operators": 2, "kw": 5, "footprint_m2": 20, "damage_pct": [0.2, 0.4, 1.0], "consumable": 0.004, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [2500, 4000, 6000], "capex": [60000, 100000, 160000], "operators": 1, "kw": 8, "footprint_m2": 24, "damage_pct": [0.1, 0.3, 0.7], "consumable": 0.004, "trl": [9, 9, 9]},
+      "robot": {"rate": [3000, 5000, 7000], "capex": [120000, 190000, 300000], "operators": 0.2, "kw": 10, "footprint_m2": 28, "damage_pct": [0.1, 0.3, 0.8], "consumable": 0.004, "trl": [8, 9, 9], "note": "Automatic wash-water chemistry dosing and logging still needs human verification."}
+    }},
+    {"id": "brush_dry", "name": "Brush and dry", "phase": "Prepare", "products": ["tomato", "kiwi"], "changeover_min": 15, "options": {
+      "human": {"rate": [1500, 2500, 4000], "capex": [20000, 40000, 70000], "operators": 1, "kw": 4, "footprint_m2": 16, "damage_pct": [0.1, 0.3, 0.8], "consumable": 0.001, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [2500, 4000, 6000], "capex": [40000, 70000, 110000], "operators": 0.5, "kw": 8, "footprint_m2": 20, "damage_pct": [0.1, 0.2, 0.6], "consumable": 0.001, "trl": [9, 9, 9]},
+      "robot": {"rate": [3000, 4500, 6500], "capex": [70000, 110000, 170000], "operators": 0.1, "kw": 9, "footprint_m2": 22, "damage_pct": [0.1, 0.25, 0.7], "consumable": 0.001, "trl": [8, 9, 9]}
+    }},
+    {"id": "grade_sort", "name": "Grade and sort", "phase": "Process", "products": "*", "changeover_min": 20, "options": {
+      "human": {"rate": [200, 350, 550], "capex": [2000, 5000, 9000], "operators": 1, "kw": 0.2, "footprint_m2": 4, "damage_pct": [0.3, 0.7, 1.5], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [900, 1500, 2400], "capex": [60000, 120000, 200000], "operators": 2, "kw": 3, "footprint_m2": 16, "damage_pct": [0.2, 0.5, 1.1], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [2500, 4500, 7000], "capex": [220000, 380000, 650000], "operators": 0.25, "kw": 8, "footprint_m2": 36, "damage_pct": [0.2, 0.5, 1.2], "consumable": 0, "trl": [8, 9, 9], "note": "Optical graders are mature for round fruit."}
+    }, "overrides": {
+      "banana": {"human": {"rate": [280, 460, 700]}, "hybrid": {"rate": [500, 850, 1300], "trl": [6, 7, 8]}, "robot": {"rate": [700, 1500, 2600], "damage_pct": [0.5, 1.2, 3.0], "trl": [4, 5, 6], "note": "Banana hands are irregular clusters and bruise easily. Treat this as unproven at commercial scale."}}
+    }},
+    {"id": "weigh_portion", "name": "Weigh and portion", "phase": "Process", "products": "*", "changeover_min": 15, "options": {
+      "human": {"rate": [200, 350, 500], "capex": [1500, 3000, 6000], "operators": 1, "kw": 0.1, "footprint_m2": 3, "damage_pct": [0.2, 0.5, 1.0], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [400, 700, 1100], "capex": [35000, 70000, 120000], "operators": 1, "kw": 2, "footprint_m2": 8, "damage_pct": [0.15, 0.4, 0.9], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [1200, 2200, 3500], "capex": [120000, 220000, 380000], "operators": 0.2, "kw": 4, "footprint_m2": 14, "damage_pct": [0.3, 0.7, 1.6], "consumable": 0, "trl": [7, 8, 9], "note": "Multihead weighers suit free-rolling fruit."}
+    }, "overrides": {
+      "banana": {"human": {"rate": [220, 380, 560]}, "hybrid": {"rate": [300, 520, 800], "trl": [6, 7, 8]}, "robot": {"rate": [300, 700, 1300], "damage_pct": [0.8, 1.8, 4.0], "trl": [3, 4, 6], "note": "Clusters do not flow through standard multihead weighers."}}
+    }},
+    {"id": "pack_primary", "name": "Pack into retail format", "phase": "Pack", "products": "*", "changeover_min": 25, "options": {
+      "human": {"rate": [120, 200, 320], "capex": [1500, 3000, 6000], "operators": 1, "kw": 0.1, "footprint_m2": 3, "damage_pct": [0.2, 0.5, 1.2], "consumable": 0.05, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [180, 300, 460], "capex": [25000, 55000, 100000], "operators": 1, "kw": 1, "footprint_m2": 6, "damage_pct": [0.2, 0.5, 1.1], "consumable": 0.05, "trl": [7, 8, 9]},
+      "robot": {"rate": [250, 480, 800], "capex": [110000, 190000, 320000], "operators": 0.2, "kw": 3, "footprint_m2": 12, "damage_pct": [0.4, 1.0, 2.5], "consumable": 0.05, "trl": [6, 7, 8], "note": "Soft-gripper pick and place works on uniform fruit, with throughput and bruising still site-specific."}
+    }, "overrides": {
+      "kiwi": {"robot": {"rate": [300, 560, 900], "damage_pct": [0.3, 0.8, 2.0], "trl": [7, 8, 9]}},
+      "banana": {"human": {"rate": [140, 240, 360]}, "hybrid": {"rate": [150, 260, 400], "trl": [6, 7, 8]}, "robot": {"rate": [100, 240, 480], "damage_pct": [1.0, 2.5, 6.0], "trl": [3, 5, 6], "note": "Robotic handling of variable banana hands remains unproven at packhouse rates."}}
+    }},
+    {"id": "seal_label", "name": "Seal and label", "phase": "Pack", "products": "*", "changeover_min": 15, "options": {
+      "human": {"rate": [300, 500, 800], "capex": [8000, 15000, 30000], "operators": 1, "kw": 0.5, "footprint_m2": 4, "damage_pct": [0.05, 0.15, 0.4], "consumable": 0.012, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [700, 1200, 1800], "capex": [35000, 65000, 110000], "operators": 0.5, "kw": 3, "footprint_m2": 8, "damage_pct": [0.05, 0.1, 0.3], "consumable": 0.012, "trl": [9, 9, 9]},
+      "robot": {"rate": [1200, 2000, 3000], "capex": [90000, 150000, 240000], "operators": 0.1, "kw": 5, "footprint_m2": 12, "damage_pct": [0.05, 0.12, 0.35], "consumable": 0.012, "trl": [9, 9, 9]}
+    }},
+    {"id": "final_qa", "name": "Check-weigh and final QA", "phase": "Pack", "products": "*", "changeover_min": 5, "options": {
+      "human": {"rate": [600, 1000, 1500], "capex": [3000, 6000, 12000], "operators": 1, "kw": 0.2, "footprint_m2": 3, "damage_pct": [0, 0.03, 0.08], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [1200, 2000, 3000], "capex": [20000, 40000, 70000], "operators": 0.5, "kw": 0.8, "footprint_m2": 4, "damage_pct": [0, 0.02, 0.06], "consumable": 0, "trl": [9, 9, 9]},
+      "robot": {"rate": [2000, 3200, 4800], "capex": [50000, 90000, 150000], "operators": 0.1, "kw": 1.2, "footprint_m2": 5, "damage_pct": [0, 0.02, 0.06], "consumable": 0, "trl": [8, 9, 9]}
+    }},
+    {"id": "case_pack", "name": "Case pack", "phase": "Outbound", "products": "*", "changeover_min": 15, "options": {
+      "human": {"rate": [400, 700, 1000], "capex": [1500, 3000, 6000], "operators": 1, "kw": 0.1, "footprint_m2": 4, "damage_pct": [0.05, 0.15, 0.4], "consumable": 0.025, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [800, 1300, 2000], "capex": [30000, 60000, 100000], "operators": 0.5, "kw": 1.5, "footprint_m2": 8, "damage_pct": [0.05, 0.12, 0.3], "consumable": 0.025, "trl": [9, 9, 9]},
+      "robot": {"rate": [1200, 2200, 3500], "capex": [120000, 200000, 320000], "operators": 0.1, "kw": 3, "footprint_m2": 12, "damage_pct": [0.05, 0.15, 0.4], "consumable": 0.025, "trl": [8, 9, 9]}
+    }},
+    {"id": "palletise", "name": "Palletise and wrap", "phase": "Outbound", "products": "*", "changeover_min": 5, "options": {
+      "human": {"rate": [700, 1100, 1600], "capex": [4000, 8000, 15000], "operators": 1, "kw": 0.5, "footprint_m2": 8, "damage_pct": [0.03, 0.08, 0.2], "consumable": 0.004, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [1200, 1800, 2600], "capex": [20000, 40000, 70000], "operators": 1, "kw": 1.5, "footprint_m2": 10, "damage_pct": [0.03, 0.06, 0.15], "consumable": 0.004, "trl": [9, 9, 9]},
+      "robot": {"rate": [2000, 3200, 4800], "capex": [110000, 180000, 280000], "operators": 0.1, "kw": 4, "footprint_m2": 16, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0.004, "trl": [9, 9, 9], "note": "Palletising is among the most proven robot applications."}
+    }},
+    {"id": "load_out", "name": "Load outbound truck", "phase": "Outbound", "products": "*", "changeover_min": 0, "options": {
+      "human": {"rate": [3000, 5000, 8000], "capex": [25000, 35000, 50000], "operators": 1, "kw": 3, "footprint_m2": 18, "damage_pct": [0.02, 0.05, 0.15], "consumable": 0, "trl": [9, 9, 9]},
+      "hybrid": {"rate": [4000, 6000, 8500], "capex": [60000, 90000, 140000], "operators": 1, "kw": 6, "footprint_m2": 24, "damage_pct": [0.02, 0.05, 0.12], "consumable": 0, "trl": [8, 9, 9]},
+      "robot": {"rate": [1800, 3400, 5500], "capex": [180000, 280000, 450000], "operators": 0.2, "kw": 6, "footprint_m2": 30, "damage_pct": [0.04, 0.12, 0.35], "consumable": 0, "trl": [5, 6, 8], "note": "Autonomous trailer loading depends heavily on trailer and dock condition."}
+    }},
+    {"id": "sanitation", "name": "Daily sanitation", "phase": "Support", "kind": "daily", "products": "*", "options": {
+      "human": {"hours": [1.5, 2.0, 3.0], "capex": [5000, 12000, 25000], "operators": 4, "kw": 3, "footprint_m2": 6, "consumable_per_day": 35, "trl": [9, 9, 9]},
+      "hybrid": {"hours": [1.0, 1.5, 2.5], "capex": [40000, 80000, 140000], "operators": 2, "kw": 8, "footprint_m2": 8, "consumable_per_day": 35, "trl": [8, 9, 9]},
+      "robot": {"hours": [1.0, 2.0, 3.5], "capex": [150000, 300000, 550000], "operators": 0.5, "kw": 12, "footprint_m2": 10, "consumable_per_day": 40, "trl": [4, 5, 7], "note": "Clean-in-place covers closed equipment. Open conveyors, drains and verification still rely on people."}
+    }}
+  ]
+}

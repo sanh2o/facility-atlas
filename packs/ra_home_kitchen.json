@@ -1,0 +1,814 @@
+{
+  "schema_version": 1,
+  "id": "ra_home_kitchen",
+  "name": "Home Kitchen (Everyday Residential)",
+  "description": "Unstandardized everyday family cooking, grocery unpacking, dishwasher loading/unloading, pan scrubbing, and counter resets in cluttered home kitchens.",
+  "category": "RobotAtlas · Domestic",
+  "environment_type": "Unstructured Home",
+  "space_profile": "domestic",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Modular Appliances Win; Humanoids Face Low-Utilization Trap.",
+    "Risk & liability limit: Moderate daily mistake tolerance (dropped spoon = trivial), EXCEPT stove fires, broken heirlooms, and raw-meat cross-contamination.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "dish",
+  "tags": [
+    "food"
+  ],
+  "lot_qty": 2,
+  "pallet_qty": 40,
+  "defaults": {
+    "facility": {
+      "length_m": 5,
+      "width_m": 4,
+      "height_m": 2.8,
+      "shifts": 1,
+      "hours_per_shift": 2,
+      "days_per_year": 350,
+      "arrival_window_h": 1.2,
+      "buffer_days": 0,
+      "region": "us"
+    },
+    "demand": {
+      "everyday_meal": 18,
+      "complex_cook": 6
+    }
+  },
+  "products": [
+    {
+      "id": "everyday_meal",
+      "name": "Everyday home meal",
+      "value_per_unit": [
+        4,
+        8,
+        15
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          2,
+          6
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional domestic holding band for Everyday home meal. Confirm for your site."
+      }
+    },
+    {
+      "id": "complex_cook",
+      "name": "Multi-pan cooked dish",
+      "value_per_unit": [
+        8,
+        14,
+        24
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          2,
+          6
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional domestic holding band for Multi-pan cooked dish. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "grocery_bag_unpacking_fridge",
+      "name": "Grocery Bag Unpacking & Fridge Tetris",
+      "phase": "Stock",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            72.0,
+            100.0,
+            135.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            87.3,
+            125.0,
+            172.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            46.8,
+            75.5,
+            112.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 1: tech 47/100, risk 72/100, RAI 33/100, Property / Churn). Human; VLA demos (π0.5 / Figure Helix) can sort 10 items on a clear counter slowly (~4× slower than human)."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "varied_home_recipe_prep_pack",
+      "name": "Varied Home Recipe Prep & Package Opening",
+      "phase": "Prep",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            39.3,
+            54.5,
+            73.6
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            43.9,
+            62.8,
+            86.6
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.42,
+            0.85,
+            1.7
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            19.5,
+            31.4,
+            46.5
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            1.43,
+            2.6,
+            5.72
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 2: tech 35/100, risk 46/100, RAI 23/100, Health / Safety). Meal-kit pre-portioned delivery services or smart thermomix-style all-in-one bowls (bypassing robot hands)."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "multi_pan_stovetop_cooking_t",
+      "name": "Multi-Pan Stovetop Cooking & Timing",
+      "phase": "Cook",
+      "products": [
+        "complex_cook"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            48.0,
+            66.7,
+            90.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            58.0,
+            82.8,
+            114.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            30.8,
+            49.7,
+            73.6
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 3: tech 46/100, risk 27/100, RAI 24/100, Health / Safety). Smart closed cooking appliances (Thermomix/Instant Pot); Mobile ALOHA demonstrated scripted shrimp cooking in lab."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "unstructured_table_clearing_",
+      "name": "Unstructured Table Clearing & Plate Bussing",
+      "phase": "Clear",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            86.4,
+            120.0,
+            162.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.9,
+            1.8,
+            3.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            108.0,
+            154.0,
+            213.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.77,
+            1.53,
+            3.06
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            66.6,
+            107.0,
+            159.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            1.44,
+            2.61,
+            5.74
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 4: tech 52/100, risk 76/100, RAI 37/100, Property / Churn). Physical Intelligence π0.5 / 1X NEO demos (working in unseen homes at ~3× slower than human speed)."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "dishwasher_loading_unloading",
+      "name": "Dishwasher Loading & Unloading",
+      "phase": "Wash",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            61.7,
+            85.7,
+            116.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            75.9,
+            108.0,
+            150.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            41.8,
+            67.4,
+            99.8
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 5: tech 49/100, risk 74/100, RAI 37/100, Property / Churn). VLA research (π0.5 / Figure Helix); still struggles with tight tine placement and fragile stemware."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "hand_washing_cast_iron_burnt",
+      "name": "Hand-Washing Cast Iron, Burnt Pots & Sharp Knives",
+      "phase": "Wash",
+      "products": [
+        "complex_cook"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            86.4,
+            120.0,
+            162.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            105.0,
+            150.0,
+            207.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.85,
+            1.7,
+            3.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            56.6,
+            91.3,
+            135.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.86,
+            5.2,
+            11.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 6: tech 47/100, risk 81/100, RAI 33/100, Rework / Waste). Human at sink; switching household to 100% dishwasher-safe stainless cookware bypasses the need."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "countertop_wiping_spill_clea",
+      "name": "Countertop Wiping, Spill Cleanup & Reset",
+      "phase": "Clean",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            108.0,
+            150.0,
+            202.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.75,
+            3.5,
+            7.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            132.0,
+            189.0,
+            261.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            1.49,
+            2.98,
+            5.95
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            72.4,
+            117.0,
+            173.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            4.4,
+            8.0,
+            17.6
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 7: tech 49/100, risk 92/100, RAI 40/100, Trivial). π0.5 / Mobile ALOHA / 1X NEO home prototypes."
+        }
+      },
+      "changeover_min": 1
+    },
+    {
+      "id": "leftover_portioning_tupperwa",
+      "name": "Leftover Portioning & Tupperware Lid Matching",
+      "phase": "Store",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            144.0,
+            200.0,
+            270.0
+          ],
+          "capex": [
+            864.0,
+            1400.0,
+            2200.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 1.2,
+          "damage_pct": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            170.0,
+            243.0,
+            335.0
+          ],
+          "capex": [
+            3900.0,
+            6000.0,
+            9000.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 1.5,
+          "damage_pct": [
+            0.85,
+            1.7,
+            3.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            85.6,
+            138.0,
+            204.0
+          ],
+          "capex": [
+            15600.0,
+            24000.0,
+            38400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 2.0,
+          "damage_pct": [
+            2.86,
+            5.2,
+            11.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Home Kitchen (Everyday Residential), step 8: tech 43/100, risk 80/100, RAI 32/100, Rework / Waste). Human; standardized uniform glass containers reduce complexity significantly."
+        }
+      },
+      "changeover_min": 1
+    }
+  ]
+}

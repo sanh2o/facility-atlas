@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "id": "ra_haircut",
+  "name": "Haircut & Barbering",
+  "description": "Precision styling directly on an unpredictable moving human head using sharp blades, clippers, combs, and wet 1D hair strands.",
+  "category": "RobotAtlas · Care & Personal",
+  "environment_type": "Human-Contact Service",
+  "space_profile": "service",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: All-or-Nothing Risk & Physics Wall.",
+    "Risk & liability limit: 1-in-1,000 mistake = severed ear/skin laceration (catastrophic liability) OR asymmetrical ruined haircut (irreversible for 6 weeks!).",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "haircut",
+  "tags": [],
+  "lot_qty": 1,
+  "pallet_qty": 40,
+  "defaults": {
+    "facility": {
+      "length_m": 10,
+      "width_m": 6,
+      "height_m": 3.2,
+      "shifts": 1,
+      "hours_per_shift": 9,
+      "days_per_year": 310,
+      "arrival_window_h": 7,
+      "buffer_days": 0,
+      "region": "us"
+    },
+    "demand": {
+      "basic_clipper": 10,
+      "scissor_detail": 10
+    }
+  },
+  "products": [
+    {
+      "id": "basic_clipper",
+      "name": "Standard clipper cut",
+      "value_per_unit": [
+        22,
+        35,
+        55
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          18,
+          25
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional service holding band for Standard clipper cut. Confirm for your site."
+      }
+    },
+    {
+      "id": "scissor_detail",
+      "name": "Precision scissor & razor",
+      "value_per_unit": [
+        40,
+        65,
+        110
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          18,
+          25
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional service holding band for Precision scissor & razor. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "style_consultation_3d_head_c",
+      "name": "Style Consultation & 3D Head / Cowlick Mapping",
+      "phase": "Consult",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            15.8,
+            22.0,
+            29.7
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            19.4,
+            27.7,
+            38.2
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            10.6,
+            17.0,
+            25.2
+          ],
+          "capex": [
+            19100.0,
+            29400.0,
+            47100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            2.15,
+            3.9,
+            8.58
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 1: tech 48/100, risk 71/100, RAI 63/100, Property / Churn). AI AR hair-try-on tablet assisting human stylist."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "hair_washing_scalp_massage_t",
+      "name": "Hair Washing, Scalp Massage & Towel Drying",
+      "phase": "Wash",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            11.3,
+            15.7,
+            21.2
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            12.6,
+            18.1,
+            24.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            5.44,
+            8.78,
+            13.0
+          ],
+          "capex": [
+            20400.0,
+            31300.0,
+            50100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.72,
+            1.3,
+            2.86
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 2: tech 34/100, risk 36/100, RAI 40/100, Health / Safety). Commercial automatic hair-wash hoods (Panasonic / Aqua Forte) in select Japanese salons."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "wet_combing_parting_strand_t",
+      "name": "Wet Combing, Parting & Strand Tensioning",
+      "phase": "Cut",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            8.8,
+            12.2,
+            16.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.1,
+            0.2,
+            0.4
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            9.84,
+            14.1,
+            19.4
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.09,
+            0.17,
+            0.34
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            3.21,
+            5.18,
+            7.66
+          ],
+          "capex": [
+            22000.0,
+            33800.0,
+            54100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.29,
+            0.52,
+            1.14
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 3: tech 25/100, risk 16/100, RAI 22/100, Health / Safety). 100% human; lab prototypes use vacuum suction tubes (Stuff Made Here) which only work for rough uniform trims."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "guarded_bulk_clipper_cutting",
+      "name": "Guarded Bulk Clipper Cutting (Buzz / Basic Sides)",
+      "phase": "Cut",
+      "products": [
+        "basic_clipper"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            8.8,
+            12.2,
+            16.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            9.84,
+            14.1,
+            19.4
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            3.83,
+            6.18,
+            9.15
+          ],
+          "capex": [
+            21200.0,
+            32600.0,
+            52100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 4: tech 30/100, risk 3/100, RAI 22/100, Health / Safety). DIY $25 home clippers or human barber."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "precision_scissor_layering_e",
+      "name": "Precision Scissor Layering & Ear-Zone Fade Blending",
+      "phase": "Cut",
+      "products": [
+        "scissor_detail"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            7.2,
+            10.0,
+            13.5
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            8.05,
+            11.5,
+            15.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            2.71,
+            4.37,
+            6.47
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 5: tech 26/100, risk 3/100, RAI 16/100, Catastrophic Harm). 100% human barber/stylist — no credible autonomous commercial path on current horizon."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "straight_razor_neckline_bear",
+      "name": "Straight-Razor Neckline & Beard Detailing",
+      "phase": "Detail",
+      "products": [
+        "scissor_detail"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            15.8,
+            22.0,
+            29.7
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            17.7,
+            25.3,
+            34.9
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.0,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            5.86,
+            9.45,
+            14.0
+          ],
+          "capex": [
+            22800.0,
+            35100.0,
+            56200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.0,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 6: tech 25/100, risk 3/100, RAI 16/100, Catastrophic Harm). Human barber (or safe electric foil trimmers)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "cape_removal_floor_hair_swee",
+      "name": "Cape Removal, Floor Hair Sweeping & Tool Sanitation",
+      "phase": "Reset",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            19.8,
+            27.5,
+            37.1
+          ],
+          "capex": [
+            1400.0,
+            2200.0,
+            3400.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.4,
+          "damage_pct": [
+            1.5,
+            3.0,
+            6.0
+          ],
+          "consumable": 0.0,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            24.5,
+            35.0,
+            48.3
+          ],
+          "capex": [
+            7200.0,
+            11100.0,
+            16600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.3,
+          "damage_pct": [
+            1.27,
+            2.55,
+            5.1
+          ],
+          "consumable": 0.0,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            14.5,
+            23.5,
+            34.7
+          ],
+          "capex": [
+            19500.0,
+            30100.0,
+            48100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 5.6,
+          "damage_pct": [
+            2.39,
+            4.35,
+            9.57
+          ],
+          "consumable": 0.0,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Haircut & Barbering, step 7: tech 50/100, risk 92/100, RAI 66/100, Trivial). Touchless salon vacuum stations (EyeVac) + human barber."
+        }
+      },
+      "changeover_min": 2
+    }
+  ]
+}

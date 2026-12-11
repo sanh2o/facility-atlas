@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FacilityAtlas</title>
+  <meta name="description"
+    content="Compute whether a physical operation should run with humans, robots or both, with uncertainty shown.">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+  <header class="top">
+    <div class="brand">
+      <strong>FacilityAtlas</strong>
+      <span>Humans, robots or both, computed for one building</span>
+    </div>
+    <div class="controls">
+      <label>Operation <select id="pack"></select></label>
+      <label>Labour market <select id="region"></select></label>
+      <output id="status" role="status">Loading</output>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+  <main>
+    <div id="error" class="alert" role="alert" hidden></div>
+    <section id="view-verdict" class="view"></section>
+    <section id="view-visual" class="view" hidden></section>
+    <section id="view-process" class="view" hidden></section>
+    <section id="view-facility" class="view" hidden></section>
+    <section id="view-inputs" class="view" hidden></section>
+    <section id="view-uncertainty" class="view" hidden></section>
+    <section id="view-rules" class="view" hidden></section>
+    <section id="view-data" class="view" hidden></section>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <script src="visuals.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+
+</html>

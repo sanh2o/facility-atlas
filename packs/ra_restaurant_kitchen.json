@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "id": "ra_restaurant_kitchen",
+  "name": "Commercial Restaurant Kitchen",
+  "description": "High-heat, high-throughput, grease-and-steam line cooking, prep, plating, and sanitation across fast-casual and full-service kitchens.",
+  "category": "RobotAtlas · Food & Hospitality",
+  "environment_type": "Commercial Back-of-House",
+  "space_profile": "commercial",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Cell Redesign Required.",
+    "Risk & liability limit: 1-in-1,000 allergen cross-contact, undercooked poultry, or 180°C oil splash triggers health shutdowns & lawsuits.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "meal",
+  "tags": [
+    "food"
+  ],
+  "lot_qty": 15,
+  "pallet_qty": 120,
+  "defaults": {
+    "facility": {
+      "length_m": 18,
+      "width_m": 12,
+      "height_m": 3.8,
+      "shifts": 2,
+      "hours_per_shift": 7,
+      "days_per_year": 350,
+      "arrival_window_h": 10,
+      "buffer_days": 1,
+      "region": "us"
+    },
+    "demand": {
+      "fried_grilled": 500,
+      "saute_custom": 380,
+      "cold_bowl": 310
+    }
+  },
+  "products": [
+    {
+      "id": "fried_grilled",
+      "name": "Fried / grilled entree",
+      "value_per_unit": [
+        8,
+        14,
+        24
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          0,
+          4
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Fried / grilled entree. Confirm for your site."
+      }
+    },
+    {
+      "id": "saute_custom",
+      "name": "Saute / custom pan dish",
+      "value_per_unit": [
+        12,
+        20,
+        34
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          0,
+          4
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Saute / custom pan dish. Confirm for your site."
+      }
+    },
+    {
+      "id": "cold_bowl",
+      "name": "Bowl / cold salad",
+      "value_per_unit": [
+        9,
+        15,
+        25
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          2,
+          6
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Bowl / cold salad. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "walk_in_receiving_cold_stora",
+      "name": "Walk-in Receiving & Cold-Storage Stocking",
+      "phase": "Inbound",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            612.0,
+            850.0,
+            1100.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.6,
+            1.2,
+            2.4
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            801.0,
+            1100.0,
+            1600.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.51,
+            1.02,
+            2.04
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            593.0,
+            957.0,
+            1400.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.96,
+            1.74,
+            3.83
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 1: tech 59/100, risk 88/100, RAI 44/100, Rework / Waste). Human prep crew; pre-portioned commissary delivery crates reduce labor instead of robots."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "produce_washing_peeling_knif",
+      "name": "Produce Washing, Peeling & Knife Dicing",
+      "phase": "Prepare",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            340.0,
+            472.0,
+            638.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            400.0,
+            571.0,
+            788.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            200.0,
+            323.0,
+            478.0
+          ],
+          "capex": [
+            84600.0,
+            130100.0,
+            208200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            1.14,
+            2.08,
+            4.58
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 2: tech 42/100, risk 57/100, RAI 45/100, Health / Safety). Central commissary pre-cut bags + Robot Coupe mechanical food processors."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "standardized_frying_clamshel",
+      "name": "Standardized Frying & Clamshell Grilling",
+      "phase": "Cook",
+      "products": [
+        "fried_grilled"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            382.0,
+            531.0,
+            717.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            514.0,
+            734.0,
+            1000.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            413.0,
+            667.0,
+            987.0
+          ],
+          "capex": [
+            77200.0,
+            118800.0,
+            190100.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 3: tech 64/100, risk 82/100, RAI 72/100, Rework / Waste). Miso Flippy 2 rail workcell or automated basket-lift fryers."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "open_pan_saut_wok_toss_live_",
+      "name": "Open-Pan Sauté, Wok Toss & Live Seasoning",
+      "phase": "Cook",
+      "products": [
+        "saute_custom"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            437.0,
+            607.0,
+            820.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.2,
+            0.4,
+            0.8
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            551.0,
+            787.0,
+            1100.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.17,
+            0.34,
+            0.68
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            354.0,
+            571.0,
+            845.0
+          ],
+          "capex": [
+            88300.0,
+            135800.0,
+            217300.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.32,
+            0.58,
+            1.28
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 4: tech 53/100, risk 52/100, RAI 54/100, Health / Safety). Closed rotary induction wok cells (for standardized menus) or human line chefs."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "bowl_plate_assembly_garnish",
+      "name": "Bowl / Plate Assembly & Garnish",
+      "phase": "Assemble",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            437.0,
+            607.0,
+            820.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            637.0,
+            910.0,
+            1300.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.21,
+            0.42,
+            0.85
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            621.0,
+            1000.0,
+            1500.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.23,
+            0.42,
+            0.94
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 5: tech 78/100, risk 89/100, RAI 82/100, Rework / Waste). Sweetgreen Infinite Kitchen vertical-dispenser conveyor makeline."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "dish_pit_scraping_racking_sa",
+      "name": "Dish Pit Scraping, Racking & Sanitization",
+      "phase": "Wash",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            510.0,
+            708.0,
+            956.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            659.0,
+            942.0,
+            1300.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            467.0,
+            753.0,
+            1100.0
+          ],
+          "capex": [
+            80900.0,
+            124500.0,
+            199200.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            1.2,
+            2.17,
+            4.79
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 6: tech 57/100, risk 83/100, RAI 66/100, Property / Churn). Commercial conveyor rack washers + Dishcraft-style magnetic-tray scraping cells."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "close_down_grill_scraping_fl",
+      "name": "Close-Down Grill Scraping, Floor Degreasing & Hood Sanitation",
+      "phase": "Support",
+      "products": "*",
+      "options": {
+        "human": {
+          "hours": [
+            1.12,
+            1.5,
+            2.1
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 2,
+          "kw": 1.5,
+          "footprint_m2": 4.5,
+          "consumable_per_day": 18,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "hours": [
+            0.84,
+            1.12,
+            1.57
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 1,
+          "kw": 3.5,
+          "footprint_m2": 5.5,
+          "consumable_per_day": 18,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "hours": [
+            1.1,
+            1.58,
+            2.36
+          ],
+          "capex": [
+            88300.0,
+            135800.0,
+            217300.0
+          ],
+          "operators": 0.25,
+          "kw": 5.0,
+          "footprint_m2": 6.5,
+          "consumable_per_day": 20,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 7: tech 54/100, risk 61/100, RAI 32/100, Health / Safety). Human closing crew; self-cleaning combi ovens (Rational) show clean-in-place (CIP) plumbing is the real solution."
+        }
+      },
+      "kind": "daily"
+    },
+    {
+      "id": "peak_rush_exception_allergen",
+      "name": "Peak-Rush Exception & Allergen Coordination",
+      "phase": "Service",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            1000.0,
+            1400.0,
+            1900.0
+          ],
+          "capex": [
+            2000.0,
+            3400.0,
+            5100.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 4.9,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            1300.0,
+            1800.0,
+            2500.0
+          ],
+          "capex": [
+            21100.0,
+            32400.0,
+            48600.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            768.0,
+            1200.0,
+            1800.0
+          ],
+          "capex": [
+            92000.0,
+            141500.0,
+            226400.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 8.1,
+          "damage_pct": [
+            0.04,
+            0.07,
+            0.16
+          ],
+          "consumable": 0.01,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Commercial Restaurant Kitchen, step 8: tech 51/100, risk 3/100, RAI 24/100, Catastrophic Harm). Human expeditor / shift manager overseeing semi-automated stations."
+        }
+      },
+      "changeover_min": 2
+    }
+  ]
+}

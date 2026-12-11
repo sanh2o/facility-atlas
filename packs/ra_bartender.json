@@ -1,0 +1,747 @@
+{
+  "schema_version": 1,
+  "id": "ra_bartender",
+  "name": "Bartender & Nightlife Bar",
+  "description": "High-speed spirit/beer pouring, craft cocktail shaking, fragile glassware, dim-lit crowded crowd management, ID/intoxication legal compliance, and hospitality.",
+  "category": "RobotAtlas · Food & Hospitality",
+  "environment_type": "Commercial Front-of-House",
+  "space_profile": "commercial",
+  "source": "RobotAtlas (read-only import; rates, capex and TRL remain uncalibrated estimates)",
+  "limits": [
+    "Coupling limit: Pouring Solved; Compliance & Chaos Keep Humans Behind the Bar.",
+    "Risk & liability limit: Dram-shop legal liability (overserving drunk patron or underage serving) + broken glass in ice wells can cost a venue its entire liquor license.",
+    "Model limit: stations are pooled inside the schematic building; physical travel, human-robot interaction geometry, and legal licensing are not modelled."
+  ],
+  "unit": "drink",
+  "tags": [
+    "food"
+  ],
+  "lot_qty": 10,
+  "pallet_qty": 160,
+  "defaults": {
+    "facility": {
+      "length_m": 16,
+      "width_m": 10,
+      "height_m": 3.8,
+      "shifts": 1,
+      "hours_per_shift": 9,
+      "days_per_year": 300,
+      "arrival_window_h": 7,
+      "buffer_days": 1,
+      "region": "us"
+    },
+    "demand": {
+      "draft_mixer": 340,
+      "craft_cocktail": 175,
+      "neat_bottled": 70
+    }
+  },
+  "products": [
+    {
+      "id": "draft_mixer",
+      "name": "Draft beer / simple mixer",
+      "value_per_unit": [
+        5,
+        8,
+        13
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          2,
+          6
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Draft beer / simple mixer. Confirm for your site."
+      }
+    },
+    {
+      "id": "craft_cocktail",
+      "name": "Craft shaken cocktail",
+      "value_per_unit": [
+        10,
+        16,
+        24
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          12,
+          20
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Craft shaken cocktail. Confirm for your site."
+      }
+    },
+    {
+      "id": "neat_bottled",
+      "name": "Neat pour / bottle",
+      "value_per_unit": [
+        7,
+        11,
+        18
+      ],
+      "ev": "estimate",
+      "storage": {
+        "temp_c": [
+          12,
+          20
+        ],
+        "ethylene_producer": false,
+        "ethylene_sensitive": false,
+        "status": "varies",
+        "note": "Provisional commercial holding band for Neat pour / bottle. Confirm for your site."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "draft_beer_standardized_spir",
+      "name": "Draft Beer & Standardized Spirit/Mixer Pouring",
+      "phase": "Pour",
+      "products": [
+        "draft_mixer",
+        "neat_bottled"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            195.0,
+            271.0,
+            366.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            288.0,
+            411.0,
+            568.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.65,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            8,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            287.0,
+            463.0,
+            685.0
+          ],
+          "capex": [
+            63200.0,
+            97300.0,
+            155600.0
+          ],
+          "operators": 0.12,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.37,
+            0.68,
+            1.5
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 1: tech 80/100, risk 98/100, RAI 88/100, Rework / Waste). Makr Shakr dual-arm cell, RFID self-pour beer walls, or automated cocktail dispensers (Barsys/Backbar)."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "craft_cocktail_shaking_muddl",
+      "name": "Craft Cocktail Shaking, Muddling & Double-Straining",
+      "phase": "Mix",
+      "products": [
+        "craft_cocktail"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            260.0,
+            361.0,
+            488.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.3,
+            0.6,
+            1.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            324.0,
+            463.0,
+            638.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.26,
+            0.51,
+            1.02
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            198.0,
+            319.0,
+            472.0
+          ],
+          "capex": [
+            73000.0,
+            112200.0,
+            179600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.48,
+            0.87,
+            1.91
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 2: tech 51/100, risk 68/100, RAI 60/100, Property / Churn). Makr Shakr (with custom mechanical shaker clamps) or human craft bartender."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "fresh_citrus_garnish_peeling",
+      "name": "Fresh Citrus Garnish Peeling & Fragile Stemware Handling",
+      "phase": "Garnish",
+      "products": [
+        "craft_cocktail"
+      ],
+      "options": {
+        "human": {
+          "rate": [
+            390.0,
+            542.0,
+            731.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            453.0,
+            647.0,
+            892.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.42,
+            0.85,
+            1.7
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            220.0,
+            355.0,
+            526.0
+          ],
+          "capex": [
+            69700.0,
+            107200.0,
+            171600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            1.43,
+            2.6,
+            5.72
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 3: tech 40/100, risk 68/100, RAI 44/100, Property / Churn). Pre-dehydrated garnishes + sturdy polycarbonate/thick-walled tumblers in automated bars."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "id_verification_intoxication",
+      "name": "ID Verification, Intoxication Assessment & Legal Cut-Off",
+      "phase": "Compliance",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            390.0,
+            542.0,
+            731.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            479.0,
+            684.0,
+            944.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.02,
+            0.04,
+            0.09
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            263.0,
+            424.0,
+            628.0
+          ],
+          "capex": [
+            60000.0,
+            92300.0,
+            147600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.07,
+            0.13,
+            0.29
+          ],
+          "consumable": 0.01,
+          "trl": [
+            2,
+            3,
+            4
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 4: tech 49/100, risk 3/100, RAI 32/100, Catastrophic Harm). Mandatory licensed human host/bouncer paired with RFID/ID scanner."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "barback_keg_swapping_ice_hau",
+      "name": "Barback Keg Swapping, Ice Hauling & Rapid Sink Washing",
+      "phase": "Support",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            292.0,
+            406.0,
+            548.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.4,
+            0.8,
+            1.6
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            371.0,
+            530.0,
+            731.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.34,
+            0.68,
+            1.36
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            244.0,
+            393.0,
+            581.0
+          ],
+          "capex": [
+            73000.0,
+            112200.0,
+            179600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.64,
+            1.16,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            4,
+            5,
+            6
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 5: tech 54/100, risk 62/100, RAI 44/100, Health / Safety). Human barback + under-bar commercial glasswasher."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "dim_lit_sticky_spill_broken_",
+      "name": "Dim-Lit Sticky Spill & Broken Glass Recovery",
+      "phase": "Support",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            585.0,
+            812.0,
+            1100.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            733.0,
+            1000.0,
+            1400.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.04,
+            0.09,
+            0.17
+          ],
+          "consumable": 0.01,
+          "trl": [
+            6,
+            7,
+            8
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            460.0,
+            742.0,
+            1100.0
+          ],
+          "capex": [
+            69700.0,
+            107200.0,
+            171600.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            0.08,
+            0.14,
+            0.32
+          ],
+          "consumable": 0.01,
+          "trl": [
+            3,
+            4,
+            5
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 6: tech 52/100, risk 22/100, RAI 35/100, Health / Safety). Human barback."
+        }
+      },
+      "changeover_min": 2
+    },
+    {
+      "id": "crowd_eye_contact_storytelli",
+      "name": "Crowd Eye-Contact, Storytelling & De-Escalation",
+      "phase": "Hospitality",
+      "products": "*",
+      "options": {
+        "human": {
+          "rate": [
+            468.0,
+            650.0,
+            878.0
+          ],
+          "capex": [
+            1900.0,
+            3200.0,
+            4900.0
+          ],
+          "operators": 1,
+          "kw": 0.4,
+          "footprint_m2": 3.8,
+          "damage_pct": [
+            0.75,
+            1.5,
+            3.0
+          ],
+          "consumable": 0.01,
+          "trl": [
+            9,
+            9,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "hybrid": {
+          "rate": [
+            603.0,
+            862.0,
+            1200.0
+          ],
+          "capex": [
+            19200.0,
+            29600.0,
+            44400.0
+          ],
+          "operators": 0.9,
+          "kw": 1.6,
+          "footprint_m2": 4.8,
+          "damage_pct": [
+            0.64,
+            1.27,
+            2.55
+          ],
+          "consumable": 0.01,
+          "trl": [
+            7,
+            8,
+            9
+          ],
+          "ev": "estimate"
+        },
+        "robot": {
+          "rate": [
+            424.0,
+            683.0,
+            1000.0
+          ],
+          "capex": [
+            56700.0,
+            87300.0,
+            139700.0
+          ],
+          "operators": 0.25,
+          "kw": 1.8,
+          "footprint_m2": 6.2,
+          "damage_pct": [
+            1.2,
+            2.17,
+            4.79
+          ],
+          "consumable": 0.01,
+          "trl": [
+            5,
+            6,
+            7
+          ],
+          "ev": "estimate",
+          "note": "Imported from RobotAtlas (Bartender & Nightlife Bar, step 7: tech 57/100, risk 78/100, RAI 55/100, Property / Churn). Human bartender (core differentiator of hospitality)."
+        }
+      },
+      "changeover_min": 2
+    }
+  ]
+}
